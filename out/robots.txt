@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://rayzjack.com
+Sitemap: https://rayzjack.com/sitemap.xml

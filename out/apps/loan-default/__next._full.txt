@@ -1,0 +1,122 @@
+1:"$Sreact.fragment"
+2:I[39756,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"default"]
+3:I[37457,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"default"]
+5:I[97367,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"OutletBoundary"]
+6:"$Sreact.suspense"
+9:I[97367,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"ViewportBoundary"]
+b:I[97367,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"MetadataBoundary"]
+d:I[68027,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"default",1]
+:HL["/_next/static/chunks/074xmq1m8wuyv.css","style"]
+:HL["/_next/static/media/83afe278b6a6bb3c-s.p.0q-301v4kxxnr.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+0:{"P":null,"c":["","apps","loan-default"],"q":"","i":false,"f":[[["",{"children":["apps",{"children":["loan-default",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/074xmq1m8wuyv.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/0dbhjjzl8qfwv.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"inter_c15e96cb-module__0bjUvq__variable instrument_serif_ef0c012d-module__w-V2xW__variable","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":["$L4",null,["$","$L5",null,{"children":["$","$6",null,{"name":"Next.MetadataOutlet","children":"$@7"}]}]]}],{},null,false,null]},null,false,"$@8"]},null,false,"$@8"]},null,false,null],["$","$1","h",{"children":[null,["$","$L9",null,{"children":"$La"}],["$","div",null,{"hidden":true,"children":["$","$Lb",null,{"children":["$","$6",null,{"name":"Next.Metadata","children":"$Lc"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],false]],"m":"$undefined","G":["$d",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/074xmq1m8wuyv.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"8mNu3Lv1cLYmUweBJ0XTt"}
+e:[]
+8:"$We"
+a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+f:I[27201,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"IconMark"]
+7:null
+c:[["$","title","0",{"children":"Loan Default Predictor | Raymond Jack"}],["$","meta","1",{"name":"description","content":"LightGBM model predicting Lending Club loan defaults (AUC 0.71), served as a live Streamlit demo."}],["$","link","2",{"rel":"canonical","href":"https://rayzjack.com"}],["$","meta","3",{"property":"og:title","content":"Loan Default Predictor"}],["$","meta","4",{"property":"og:description","content":"LightGBM model predicting Lending Club loan defaults (AUC 0.71), served as a live Streamlit demo."}],["$","meta","5",{"property":"og:url","content":"https://rayzjack.com/apps/loan-default"}],["$","meta","6",{"property":"og:site_name","content":"Raymond Jack"}],["$","meta","7",{"property":"og:image","content":"https://rayzjack.com/apps/loan-default/hero.png"}],["$","meta","8",{"property":"og:image:alt","content":"Loan Default Predictor screenshot"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Loan Default Predictor"}],["$","meta","12",{"name":"twitter:description","content":"LightGBM model predicting Lending Club loan defaults (AUC 0.71), served as a live Streamlit demo."}],["$","meta","13",{"name":"twitter:image","content":"https://rayzjack.com/apps/loan-default/hero.png"}],["$","link","14",{"rel":"icon","href":"/favicon.svg"}],["$","$Lf","15",{}]]
+:HL["/apps/loan-default/hero.png","image"]
+10:T1844,<h1>Loan Default Predictor</h1>
+<blockquote>
+<p>LightGBM model that estimates default probability for Lending Club personal loans, with a live Streamlit app you can poke at.</p>
+</blockquote>
+<p><strong><a href="https://loandefaultpredictor-rayjackcb.streamlit.app">Try the live demo →</a></strong></p>
+<hr>
+<h2>Why I built it</h2>
+<p>Most of my professional ML work is on regulated banking data and can&#39;t go on a portfolio. This project rebuilds the same shape of problem on a public dataset: tabular credit features at origination, gradient-boosted tree, binary default outcome.</p>
+<hr>
+<h2>Stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Language</td>
+<td>Python 3.12</td>
+</tr>
+<tr>
+<td>Modeling</td>
+<td>LightGBM 4.5</td>
+</tr>
+<tr>
+<td>Tooling</td>
+<td>scikit-learn, pandas, numpy</td>
+</tr>
+<tr>
+<td>App</td>
+<td>Streamlit</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>Streamlit Community Cloud</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>The dataset</h2>
+<p>Lending Club&#39;s accepted-loans dataset on Kaggle. About 2.2M approved loans from 2007 through 2018 Q4, with final outcomes and the features that were known at origination. Roughly 80% paid off, 20% charged off.</p>
+<hr>
+<h2>Feature engineering</h2>
+<p>The whole project lives or dies here.</p>
+<p><strong>The leakage trap.</strong> Lending Club&#39;s data includes columns like <code>total_pymnt</code>, <code>recoveries</code>, <code>last_pymnt_d</code>, <code>out_prncp</code>. These only get populated <em>after</em> a loan defaults. Leave them in and the model just reads them off, &quot;predicts&quot; 0.99 AUC, and is completely useless on a real loan that hasn&#39;t defaulted yet. Dropping them before the model ever sees the data is the single most important thing the training script does.</p>
+<p><strong>Filter to settled loans.</strong> <code>Current</code> and <code>In Grace Period</code> rows go in the bin. We don&#39;t know yet what happened to them, so they&#39;re noise.</p>
+<p><strong>Parse the text-encoded numerics.</strong> Lending Club stores <code>term</code> as <code>&quot;36 months&quot;</code>, <code>int_rate</code> as <code>&quot;13.5%&quot;</code>, <code>emp_length</code> as <code>&quot;10+ years&quot;</code>. Cast to numbers up front.</p>
+<p><strong>Twenty features kept</strong>, all known at origination: loan amount, term, interest rate, FICO range, DTI, employment length, home ownership, purpose, state, and the usual credit-history columns.</p>
+<p><strong>Subsample to 10%.</strong> Around 135K rows is more than enough. Full data trains ten times slower and the AUC barely budges.</p>
+<hr>
+<h2>Modeling</h2>
+<p>LightGBM classifier, 500 trees, learning rate 0.05, num_leaves 63, early stopping on validation AUC. Categoricals (term, grade, home ownership, verification status, purpose, state) go in raw. LightGBM handles them natively, no one-hot, no target encoding. 80/20 train/test split, stratified.</p>
+<h3>Results</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AUC</td>
+<td>0.714</td>
+</tr>
+<tr>
+<td>Accuracy at 0.5 threshold</td>
+<td>0.804</td>
+</tr>
+<tr>
+<td>Test set size</td>
+<td>26,907</td>
+</tr>
+<tr>
+<td>Default rate (test)</td>
+<td>19.96%</td>
+</tr>
+</tbody></table>
+<p>0.714 AUC is right where the published Lending Club work lands (0.70–0.75 is the usual range). If I were getting 0.85+ I&#39;d assume I missed a leakage column and start over.</p>
+<h3>Plots</h3>
+<p align="center">
+  <img src="/apps/loan-default/roc.png" width="48%" alt="ROC curve">
+  <img src="/apps/loan-default/confusion.png" width="48%" alt="Confusion matrix">
+</p>
+
+<p align="center">
+  <img src="/apps/loan-default/importance.png" width="80%" alt="Top 20 features by importance">
+</p>
+
+<hr>
+<h2>What I tried before settling on this model</h2>
+<p>A handful of experiments worth knowing about. The notebooks are in <a href="https://github.com/rjcb-commits/loan_default_predictor/tree/main/notebooks"><code>notebooks/</code></a>.</p>
+<p><strong>Five models head-to-head</strong> (notebook 03). LightGBM defaults: 0.7132 AUC. CatBoost: 0.7191 (the winner, but 25-40x slower to train). XGBoost: 0.7137. Random Forest: 0.7034. <strong>Logistic regression with proper preprocessing: 0.7116</strong>, within 0.0075 AUC of the best model. The gradient-boosting machinery barely beats a careful linear model on this dataset, which is consistent with how credit-default data tends to look: the signal is largely linear in the right features.</p>
+<p><strong>Feature engineering</strong> (notebook 04). Adding <code>mort_acc</code>, <code>pub_rec_bankruptcies</code>, <code>application_type</code>, plus derived ratios (loan-to-income, payment-to-income, credit history length): +0.0036 AUC.</p>
+<p><strong>Hyperparameter tuning</strong> (notebook 05). Optuna search across 15 trials on LightGBM: +0.0034 AUC over defaults.</p>
+<p><strong>Calibration</strong> (notebook 06). LightGBM&#39;s predicted probabilities were already well-calibrated for this data; isotonic on top didn&#39;t help. The percentages in the live demo are meaningful as-is.</p>
+<p>Combined headroom over the deployed model: about 0.007 AUC, all within run-to-run noise. I left the deployed v1 in place. The bigger lift is in things I haven&#39;t tried yet (text features on <code>desc</code>/<code>emp_title</code>, time-aware vintage splitting, stacking), which published Lending Club work suggests are worth 0.01-0.03 AUC each.</p>
+<h3>One thing about the gain-importance chart above</h3>
+<p>It ranks <code>addr_state</code> near the top. Don&#39;t believe it. Gain importance just counts how often the model splits on each feature, and with 50 states LightGBM gets dozens of splits per tree from that one column. The deployed demo uses per-prediction contributions instead (LightGBM&#39;s <code>pred_contrib</code>, mathematically equivalent to SHAP for tree models) which shows what moved <em>this specific borrower&#39;s</em> prediction. That is much more honest than what the tree builder happened to fixate on globally.</p>
+<hr>
+<h2>Source</h2>
+<p><a href="https://github.com/rjcb-commits/loan_default_predictor">github.com/rjcb-commits/loan_default_predictor</a></p>
+4:["$","main",null,{"className":"appPage","children":[["$","div",null,{"className":"wrap appPageHeader","children":[["$","a",null,{"href":"/","className":"backLink","children":"← Back"}],["$","div",null,{"style":{"display":"flex","gap":"8px"},"children":[["$","a",null,{"href":"https://loandefaultpredictor-rayjackcb.streamlit.app","target":"_blank","rel":"noreferrer","className":"repoLink","children":"Live demo"}],["$","a",null,{"href":"https://github.com/rjcb-commits/loan_default_predictor","target":"_blank","rel":"noreferrer","className":"repoLink","children":"View on GitHub"}]]}]]}],["$","a",null,{"href":"https://loandefaultpredictor-rayjackcb.streamlit.app","target":"_blank","rel":"noreferrer","className":"wrap heroShot","children":["$","img",null,{"src":"/apps/loan-default/hero.png","alt":"Loan Default Predictor live demo screenshot: risk gauge, loan economics, feature contributions"}]}],["$","article",null,{"className":"wrap prose","dangerouslySetInnerHTML":{"__html":"$10"}}],"$L11"]}]
+11:["$","footer",null,{"className":"footer wrap","children":[["$","div",null,{"children":["© ",2026," Raymond Jack"]}],["$","div",null,{"className":"footerMeta","children":"Built with Next.js"}]]}]

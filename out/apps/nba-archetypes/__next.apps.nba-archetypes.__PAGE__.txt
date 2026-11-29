@@ -1,0 +1,124 @@
+1:"$Sreact.fragment"
+5:I[97367,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"OutletBoundary"]
+6:"$Sreact.suspense"
+2:T113f,<h1>NBA Player Archetypes</h1>
+<blockquote>
+<p>Cluster 322 NBA players on per-100-possession and advanced stats. Eight archetypes show up. None of them line up cleanly with the traditional PG / SG / SF / PF / C labels.</p>
+</blockquote>
+<p><strong><a href="https://nbaarchetypes.streamlit.app/">Try the live app →</a></strong></p>
+<hr>
+<h2>What the data shows</h2>
+<p>K-means on 11 features (shot mix, scoring efficiency, playmaking, rebounding split, defense, usage) finds eight distinct player types in the 2024-25 season:</p>
+<table>
+<thead>
+<tr>
+<th>Archetype</th>
+<th>n</th>
+<th>Tells</th>
+<th>Reps</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Primary Star</td>
+<td>41</td>
+<td>Highest usage and FT rate, big assist + turnover load</td>
+<td>Booker, Brown, Fox, Wagner</td>
+</tr>
+<tr>
+<td>Secondary Creator</td>
+<td>47</td>
+<td>High 3PA with real playmaking, mid-tier usage</td>
+<td>Beal, Murray, LeVert</td>
+</tr>
+<tr>
+<td>Heavy-Usage PG</td>
+<td>30</td>
+<td>High passing volume, low efficiency, high TOV</td>
+<td>Scoot Henderson, Cole Anthony</td>
+</tr>
+<tr>
+<td>3&amp;D Wing</td>
+<td>80</td>
+<td>High 3PA, low usage, low TOV</td>
+<td>Aaron Wiggins, Nickeil Alexander-Walker</td>
+</tr>
+<tr>
+<td>Low-Efficiency Wing</td>
+<td>35</td>
+<td>Shoots threes at low percentages</td>
+<td>Patrick Williams, Terry Rozier</td>
+</tr>
+<tr>
+<td>Defensive Forward</td>
+<td>28</td>
+<td>Highest STL rate, high BLK, modest offense</td>
+<td>Jaden McDaniels, Toumani Camara</td>
+</tr>
+<tr>
+<td>Stretch Big</td>
+<td>38</td>
+<td>Mix of perimeter and interior, hybrid 4/5</td>
+<td>Bam Adebayo, Vučević</td>
+</tr>
+<tr>
+<td>Rim-Protecting Big</td>
+<td>23</td>
+<td>Almost zero 3PA, elite efficiency at the rim, top BLK</td>
+<td>Gobert, Poeltl, Edey</td>
+</tr>
+</tbody></table>
+<p>Position labels hide most of this. Within &quot;wing&quot; alone there are four flavors. Within &quot;big&quot; there are two. The 3&amp;D Wing cluster is the largest at 80 players, which says something about where the modern game has gone.</p>
+<hr>
+<h2>Why I built it</h2>
+<p>I wanted an unsupervised project to round out a portfolio that was mostly classification and dashboards. NBA stats are public, the domain doesn&#39;t need explaining to anyone who has watched a game, and the result is something you can argue about over a beer.</p>
+<hr>
+<h2>Method</h2>
+<ul>
+<li>11 features pulled from stats.nba.com via the <code>nba_api</code> package</li>
+<li>Features: 3PA per 100, FTA per 100, TS%, eFG%, AST per 100, TOV per 100, OREB%, DREB%, STL per 100, BLK per 100, USG%</li>
+<li>Filter to qualifying players: 30 games minimum, 15 MPG minimum. Drops random call-ups and end-of-bench guys whose stats are too noisy to cluster on.</li>
+<li>StandardScaler then K-means</li>
+<li>Searched K from 4 to 12 on silhouette + inertia. K=4 had the highest silhouette (0.20) but produced boring position-shaped clusters. K=8 (silhouette 0.15) gives the eight archetypes above, which actually mean something.</li>
+</ul>
+<p>The silhouette tradeoff is worth naming. NBA players sit on a continuum, not in clean boxes. A guy halfway between Stretch Big and Defensive Forward doesn&#39;t fit either cleanly. Higher K gives lower silhouette but more useful archetypes. Picking K on interpretability beats picking it on the metric, at least for this data.</p>
+<hr>
+<h2>Stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Data</td>
+<td>nba_api (official stats.nba.com wrapper)</td>
+</tr>
+<tr>
+<td>Modeling</td>
+<td>scikit-learn (KMeans, StandardScaler, PCA)</td>
+</tr>
+<tr>
+<td>App</td>
+<td>Streamlit</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>Streamlit Community Cloud</td>
+</tr>
+</tbody></table>
+<p>I&#39;d planned to scrape basketball-reference, but their site blocks datacenter IPs with a 403. nba_api turned out to be cleaner anyway.</p>
+<hr>
+<h2>What&#39;s next</h2>
+<ul>
+<li>Compare 2014 vs 2024 with the same features. That comparison is where the &quot;positionless basketball&quot; claim actually proves itself empirically.</li>
+<li>Try hierarchical clustering and DBSCAN. K-means assumes spherical clusters and player archetypes probably aren&#39;t spherical.</li>
+<li>Add a player similarity search (already in the Streamlit app: pick a player, see the five closest within their cluster).</li>
+</ul>
+<hr>
+<h2>Source</h2>
+<p>Repo: <a href="https://github.com/rjcb-commits/nba_archetypes">github.com/rjcb-commits/nba_archetypes</a></p>
+0:{"rsc":["$","$1","c",{"children":[["$","main",null,{"className":"appPage","children":[["$","div",null,{"className":"wrap appPageHeader","children":[["$","a",null,{"href":"/","className":"backLink","children":"← Back"}],["$","a",null,{"href":"https://github.com/rjcb-commits/nba_archetypes","target":"_blank","rel":"noreferrer","className":"repoLink","children":"View on GitHub"}]]}],["$","article",null,{"className":"wrap prose","dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3"]}],null,"$L4"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"8mNu3Lv1cLYmUweBJ0XTt"}
+3:["$","footer",null,{"className":"footer wrap","children":[["$","div",null,{"children":["© ",2026," Raymond Jack"]}],["$","div",null,{"className":"footerMeta","children":"Built with Next.js"}]]}]
+4:["$","$L5",null,{"children":["$","$6",null,{"name":"Next.MetadataOutlet","children":"$@7"}]}]
+7:null

@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en" class="inter_c15e96cb-module__0bjUvq__variable instrument_serif_ef0c012d-module__w-V2xW__variable"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" href="/_next/static/media/83afe278b6a6bb3c-s.p.0q-301v4kxxnr.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2" as="font" crossorigin="" type="font/woff2"/><link rel="stylesheet" href="/_next/static/chunks/074xmq1m8wuyv.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/0ht900cau6_ur.js"/><script src="/_next/static/chunks/06~f4cvc3b8e~.js" async=""></script><script src="/_next/static/chunks/0n~dq4kpx9xxx.js" async=""></script><script src="/_next/static/chunks/turbopack-0cd6qyn3iwjya.js" async=""></script><script src="/_next/static/chunks/0dbhjjzl8qfwv.js" async=""></script><meta name="next-size-adjust" content=""/><title>NBA Player Archetypes | Raymond Jack</title><meta name="description" content="K-means clustering on per-100-possession stats finds eight player archetypes in the 2024-25 NBA season, none of which line up with the traditional five-position framework."/><link rel="canonical" href="https://rayzjack.com"/><meta property="og:title" content="NBA Player Archetypes"/><meta property="og:description" content="K-means clustering on per-100-possession stats finds eight player archetypes in the 2024-25 NBA season, none of which line up with the traditional five-position framework."/><meta property="og:url" content="https://rayzjack.com/apps/nba-archetypes"/><meta property="og:site_name" content="Raymond Jack"/><meta property="og:type" content="article"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="NBA Player Archetypes"/><meta name="twitter:description" content="K-means clustering on per-100-possession stats finds eight player archetypes in the 2024-25 NBA season, none of which line up with the traditional five-position framework."/><link rel="icon" href="/favicon.svg"/><script src="/_next/static/chunks/03~yq9q893hmn.js" noModule=""></script></head><body><div hidden=""><!--$--><!--/$--></div><main class="appPage"><div class="wrap appPageHeader"><a href="/" class="backLink">← Back</a><a href="https://github.com/rjcb-commits/nba_archetypes" target="_blank" rel="noreferrer" class="repoLink">View on GitHub</a></div><article class="wrap prose"><h1>NBA Player Archetypes</h1>
+<blockquote>
+<p>Cluster 322 NBA players on per-100-possession and advanced stats. Eight archetypes show up. None of them line up cleanly with the traditional PG / SG / SF / PF / C labels.</p>
+</blockquote>
+<p><strong><a href="https://nbaarchetypes.streamlit.app/">Try the live app →</a></strong></p>
+<hr>
+<h2>What the data shows</h2>
+<p>K-means on 11 features (shot mix, scoring efficiency, playmaking, rebounding split, defense, usage) finds eight distinct player types in the 2024-25 season:</p>
+<table>
+<thead>
+<tr>
+<th>Archetype</th>
+<th>n</th>
+<th>Tells</th>
+<th>Reps</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Primary Star</td>
+<td>41</td>
+<td>Highest usage and FT rate, big assist + turnover load</td>
+<td>Booker, Brown, Fox, Wagner</td>
+</tr>
+<tr>
+<td>Secondary Creator</td>
+<td>47</td>
+<td>High 3PA with real playmaking, mid-tier usage</td>
+<td>Beal, Murray, LeVert</td>
+</tr>
+<tr>
+<td>Heavy-Usage PG</td>
+<td>30</td>
+<td>High passing volume, low efficiency, high TOV</td>
+<td>Scoot Henderson, Cole Anthony</td>
+</tr>
+<tr>
+<td>3&amp;D Wing</td>
+<td>80</td>
+<td>High 3PA, low usage, low TOV</td>
+<td>Aaron Wiggins, Nickeil Alexander-Walker</td>
+</tr>
+<tr>
+<td>Low-Efficiency Wing</td>
+<td>35</td>
+<td>Shoots threes at low percentages</td>
+<td>Patrick Williams, Terry Rozier</td>
+</tr>
+<tr>
+<td>Defensive Forward</td>
+<td>28</td>
+<td>Highest STL rate, high BLK, modest offense</td>
+<td>Jaden McDaniels, Toumani Camara</td>
+</tr>
+<tr>
+<td>Stretch Big</td>
+<td>38</td>
+<td>Mix of perimeter and interior, hybrid 4/5</td>
+<td>Bam Adebayo, Vučević</td>
+</tr>
+<tr>
+<td>Rim-Protecting Big</td>
+<td>23</td>
+<td>Almost zero 3PA, elite efficiency at the rim, top BLK</td>
+<td>Gobert, Poeltl, Edey</td>
+</tr>
+</tbody></table>
+<p>Position labels hide most of this. Within &quot;wing&quot; alone there are four flavors. Within &quot;big&quot; there are two. The 3&amp;D Wing cluster is the largest at 80 players, which says something about where the modern game has gone.</p>
+<hr>
+<h2>Why I built it</h2>
+<p>I wanted an unsupervised project to round out a portfolio that was mostly classification and dashboards. NBA stats are public, the domain doesn&#39;t need explaining to anyone who has watched a game, and the result is something you can argue about over a beer.</p>
+<hr>
+<h2>Method</h2>
+<ul>
+<li>11 features pulled from stats.nba.com via the <code>nba_api</code> package</li>
+<li>Features: 3PA per 100, FTA per 100, TS%, eFG%, AST per 100, TOV per 100, OREB%, DREB%, STL per 100, BLK per 100, USG%</li>
+<li>Filter to qualifying players: 30 games minimum, 15 MPG minimum. Drops random call-ups and end-of-bench guys whose stats are too noisy to cluster on.</li>
+<li>StandardScaler then K-means</li>
+<li>Searched K from 4 to 12 on silhouette + inertia. K=4 had the highest silhouette (0.20) but produced boring position-shaped clusters. K=8 (silhouette 0.15) gives the eight archetypes above, which actually mean something.</li>
+</ul>
+<p>The silhouette tradeoff is worth naming. NBA players sit on a continuum, not in clean boxes. A guy halfway between Stretch Big and Defensive Forward doesn&#39;t fit either cleanly. Higher K gives lower silhouette but more useful archetypes. Picking K on interpretability beats picking it on the metric, at least for this data.</p>
+<hr>
+<h2>Stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Data</td>
+<td>nba_api (official stats.nba.com wrapper)</td>
+</tr>
+<tr>
+<td>Modeling</td>
+<td>scikit-learn (KMeans, StandardScaler, PCA)</td>
+</tr>
+<tr>
+<td>App</td>
+<td>Streamlit</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>Streamlit Community Cloud</td>
+</tr>
+</tbody></table>
+<p>I&#39;d planned to scrape basketball-reference, but their site blocks datacenter IPs with a 403. nba_api turned out to be cleaner anyway.</p>
+<hr>
+<h2>What&#39;s next</h2>
+<ul>
+<li>Compare 2014 vs 2024 with the same features. That comparison is where the &quot;positionless basketball&quot; claim actually proves itself empirically.</li>
+<li>Try hierarchical clustering and DBSCAN. K-means assumes spherical clusters and player archetypes probably aren&#39;t spherical.</li>
+<li>Add a player similarity search (already in the Streamlit app: pick a player, see the five closest within their cluster).</li>
+</ul>
+<hr>
+<h2>Source</h2>
+<p>Repo: <a href="https://github.com/rjcb-commits/nba_archetypes">github.com/rjcb-commits/nba_archetypes</a></p>
+</article><footer class="footer wrap"><div>© <!-- -->2026<!-- --> Raymond Jack</div><div class="footerMeta">Built with Next.js</div></footer></main><!--$--><!--/$--><script src="/_next/static/chunks/0ht900cau6_ur.js" id="_R_" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:I[39756,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"default\"]\n3:I[37457,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"default\"]\n5:I[97367,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"OutletBoundary\"]\n6:\"$Sreact.suspense\"\n9:I[97367,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"ViewportBoundary\"]\nb:I[97367,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"MetadataBoundary\"]\nd:I[68027,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"default\",1]\n:HL[\"/_next/static/chunks/074xmq1m8wuyv.css\",\"style\"]\n:HL[\"/_next/static/media/83afe278b6a6bb3c-s.p.0q-301v4kxxnr.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n"])</script><script>self.__next_f.push([1,"0:{\"P\":null,\"c\":[\"\",\"apps\",\"nba-archetypes\"],\"q\":\"\",\"i\":false,\"f\":[[[\"\",{\"children\":[\"apps\",{\"children\":[\"nba-archetypes\",{\"children\":[\"__PAGE__\",{}]}]}]},\"$undefined\",\"$undefined\",16],[[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/074xmq1m8wuyv.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/0dbhjjzl8qfwv.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"className\":\"inter_c15e96cb-module__0bjUvq__variable instrument_serif_ef0c012d-module__w-V2xW__variable\",\"children\":[\"$\",\"body\",null,{\"children\":[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]}]}]]}],{\"children\":[[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],{\"children\":[[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],{\"children\":[[\"$\",\"$1\",\"c\",{\"children\":[\"$L4\",null,[\"$\",\"$L5\",null,{\"children\":[\"$\",\"$6\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@7\"}]}]]}],{},null,false,null]},null,false,\"$@8\"]},null,false,\"$@8\"]},null,false,null],[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$L9\",null,{\"children\":\"$La\"}],[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$Lb\",null,{\"children\":[\"$\",\"$6\",null,{\"name\":\"Next.Metadata\",\"children\":\"$Lc\"}]}]}],[\"$\",\"meta\",null,{\"name\":\"next-size-adjust\",\"content\":\"\"}]]}],false]],\"m\":\"$undefined\",\"G\":[\"$d\",[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/074xmq1m8wuyv.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]]],\"S\":true,\"h\":null,\"s\":\"$undefined\",\"l\":\"$undefined\",\"p\":\"$undefined\",\"d\":\"$undefined\",\"b\":\"8mNu3Lv1cLYmUweBJ0XTt\"}\n"])</script><script>self.__next_f.push([1,"e:[]\n8:\"$We\"\n"])</script><script>self.__next_f.push([1,"a:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\n"])</script><script>self.__next_f.push([1,"f:I[27201,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"IconMark\"]\n7:null\nc:[[\"$\",\"title\",\"0\",{\"children\":\"NBA Player Archetypes | Raymond Jack\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"K-means clustering on per-100-possession stats finds eight player archetypes in the 2024-25 NBA season, none of which line up with the traditional five-position framework.\"}],[\"$\",\"link\",\"2\",{\"rel\":\"canonical\",\"href\":\"https://rayzjack.com\"}],[\"$\",\"meta\",\"3\",{\"property\":\"og:title\",\"content\":\"NBA Player Archetypes\"}],[\"$\",\"meta\",\"4\",{\"property\":\"og:description\",\"content\":\"K-means clustering on per-100-possession stats finds eight player archetypes in the 2024-25 NBA season, none of which line up with the traditional five-position framework.\"}],[\"$\",\"meta\",\"5\",{\"property\":\"og:url\",\"content\":\"https://rayzjack.com/apps/nba-archetypes\"}],[\"$\",\"meta\",\"6\",{\"property\":\"og:site_name\",\"content\":\"Raymond Jack\"}],[\"$\",\"meta\",\"7\",{\"property\":\"og:type\",\"content\":\"article\"}],[\"$\",\"meta\",\"8\",{\"name\":\"twitter:card\",\"content\":\"summary_large_image\"}],[\"$\",\"meta\",\"9\",{\"name\":\"twitter:title\",\"content\":\"NBA Player Archetypes\"}],[\"$\",\"meta\",\"10\",{\"name\":\"twitter:description\",\"content\":\"K-means clustering on per-100-possession stats finds eight player archetypes in the 2024-25 NBA season, none of which line up with the traditional five-position framework.\"}],[\"$\",\"link\",\"11\",{\"rel\":\"icon\",\"href\":\"/favicon.svg\"}],[\"$\",\"$Lf\",\"12\",{}]]\n"])</script><script>self.__next_f.push([1,"10:T113f,"])</script><script>self.__next_f.push([1,"\u003ch1\u003eNBA Player Archetypes\u003c/h1\u003e\n\u003cblockquote\u003e\n\u003cp\u003eCluster 322 NBA players on per-100-possession and advanced stats. Eight archetypes show up. None of them line up cleanly with the traditional PG / SG / SF / PF / C labels.\u003c/p\u003e\n\u003c/blockquote\u003e\n\u003cp\u003e\u003cstrong\u003e\u003ca href=\"https://nbaarchetypes.streamlit.app/\"\u003eTry the live app →\u003c/a\u003e\u003c/strong\u003e\u003c/p\u003e\n\u003chr\u003e\n\u003ch2\u003eWhat the data shows\u003c/h2\u003e\n\u003cp\u003eK-means on 11 features (shot mix, scoring efficiency, playmaking, rebounding split, defense, usage) finds eight distinct player types in the 2024-25 season:\u003c/p\u003e\n\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth\u003eArchetype\u003c/th\u003e\n\u003cth\u003en\u003c/th\u003e\n\u003cth\u003eTells\u003c/th\u003e\n\u003cth\u003eReps\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\u003ctr\u003e\n\u003ctd\u003ePrimary Star\u003c/td\u003e\n\u003ctd\u003e41\u003c/td\u003e\n\u003ctd\u003eHighest usage and FT rate, big assist + turnover load\u003c/td\u003e\n\u003ctd\u003eBooker, Brown, Fox, Wagner\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eSecondary Creator\u003c/td\u003e\n\u003ctd\u003e47\u003c/td\u003e\n\u003ctd\u003eHigh 3PA with real playmaking, mid-tier usage\u003c/td\u003e\n\u003ctd\u003eBeal, Murray, LeVert\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eHeavy-Usage PG\u003c/td\u003e\n\u003ctd\u003e30\u003c/td\u003e\n\u003ctd\u003eHigh passing volume, low efficiency, high TOV\u003c/td\u003e\n\u003ctd\u003eScoot Henderson, Cole Anthony\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003e3\u0026amp;D Wing\u003c/td\u003e\n\u003ctd\u003e80\u003c/td\u003e\n\u003ctd\u003eHigh 3PA, low usage, low TOV\u003c/td\u003e\n\u003ctd\u003eAaron Wiggins, Nickeil Alexander-Walker\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eLow-Efficiency Wing\u003c/td\u003e\n\u003ctd\u003e35\u003c/td\u003e\n\u003ctd\u003eShoots threes at low percentages\u003c/td\u003e\n\u003ctd\u003ePatrick Williams, Terry Rozier\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eDefensive Forward\u003c/td\u003e\n\u003ctd\u003e28\u003c/td\u003e\n\u003ctd\u003eHighest STL rate, high BLK, modest offense\u003c/td\u003e\n\u003ctd\u003eJaden McDaniels, Toumani Camara\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eStretch Big\u003c/td\u003e\n\u003ctd\u003e38\u003c/td\u003e\n\u003ctd\u003eMix of perimeter and interior, hybrid 4/5\u003c/td\u003e\n\u003ctd\u003eBam Adebayo, Vučević\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eRim-Protecting Big\u003c/td\u003e\n\u003ctd\u003e23\u003c/td\u003e\n\u003ctd\u003eAlmost zero 3PA, elite efficiency at the rim, top BLK\u003c/td\u003e\n\u003ctd\u003eGobert, Poeltl, Edey\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\u003c/table\u003e\n\u003cp\u003ePosition labels hide most of this. Within \u0026quot;wing\u0026quot; alone there are four flavors. Within \u0026quot;big\u0026quot; there are two. The 3\u0026amp;D Wing cluster is the largest at 80 players, which says something about where the modern game has gone.\u003c/p\u003e\n\u003chr\u003e\n\u003ch2\u003eWhy I built it\u003c/h2\u003e\n\u003cp\u003eI wanted an unsupervised project to round out a portfolio that was mostly classification and dashboards. NBA stats are public, the domain doesn\u0026#39;t need explaining to anyone who has watched a game, and the result is something you can argue about over a beer.\u003c/p\u003e\n\u003chr\u003e\n\u003ch2\u003eMethod\u003c/h2\u003e\n\u003cul\u003e\n\u003cli\u003e11 features pulled from stats.nba.com via the \u003ccode\u003enba_api\u003c/code\u003e package\u003c/li\u003e\n\u003cli\u003eFeatures: 3PA per 100, FTA per 100, TS%, eFG%, AST per 100, TOV per 100, OREB%, DREB%, STL per 100, BLK per 100, USG%\u003c/li\u003e\n\u003cli\u003eFilter to qualifying players: 30 games minimum, 15 MPG minimum. Drops random call-ups and end-of-bench guys whose stats are too noisy to cluster on.\u003c/li\u003e\n\u003cli\u003eStandardScaler then K-means\u003c/li\u003e\n\u003cli\u003eSearched K from 4 to 12 on silhouette + inertia. K=4 had the highest silhouette (0.20) but produced boring position-shaped clusters. K=8 (silhouette 0.15) gives the eight archetypes above, which actually mean something.\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eThe silhouette tradeoff is worth naming. NBA players sit on a continuum, not in clean boxes. A guy halfway between Stretch Big and Defensive Forward doesn\u0026#39;t fit either cleanly. Higher K gives lower silhouette but more useful archetypes. Picking K on interpretability beats picking it on the metric, at least for this data.\u003c/p\u003e\n\u003chr\u003e\n\u003ch2\u003eStack\u003c/h2\u003e\n\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth\u003eLayer\u003c/th\u003e\n\u003cth\u003eTool\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\u003ctr\u003e\n\u003ctd\u003eData\u003c/td\u003e\n\u003ctd\u003enba_api (official stats.nba.com wrapper)\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eModeling\u003c/td\u003e\n\u003ctd\u003escikit-learn (KMeans, StandardScaler, PCA)\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eApp\u003c/td\u003e\n\u003ctd\u003eStreamlit\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eHosting\u003c/td\u003e\n\u003ctd\u003eStreamlit Community Cloud\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\u003c/table\u003e\n\u003cp\u003eI\u0026#39;d planned to scrape basketball-reference, but their site blocks datacenter IPs with a 403. nba_api turned out to be cleaner anyway.\u003c/p\u003e\n\u003chr\u003e\n\u003ch2\u003eWhat\u0026#39;s next\u003c/h2\u003e\n\u003cul\u003e\n\u003cli\u003eCompare 2014 vs 2024 with the same features. That comparison is where the \u0026quot;positionless basketball\u0026quot; claim actually proves itself empirically.\u003c/li\u003e\n\u003cli\u003eTry hierarchical clustering and DBSCAN. K-means assumes spherical clusters and player archetypes probably aren\u0026#39;t spherical.\u003c/li\u003e\n\u003cli\u003eAdd a player similarity search (already in the Streamlit app: pick a player, see the five closest within their cluster).\u003c/li\u003e\n\u003c/ul\u003e\n\u003chr\u003e\n\u003ch2\u003eSource\u003c/h2\u003e\n\u003cp\u003eRepo: \u003ca href=\"https://github.com/rjcb-commits/nba_archetypes\"\u003egithub.com/rjcb-commits/nba_archetypes\u003c/a\u003e\u003c/p\u003e\n"])</script><script>self.__next_f.push([1,"4:[\"$\",\"main\",null,{\"className\":\"appPage\",\"children\":[[\"$\",\"div\",null,{\"className\":\"wrap appPageHeader\",\"children\":[[\"$\",\"a\",null,{\"href\":\"/\",\"className\":\"backLink\",\"children\":\"← Back\"}],[\"$\",\"a\",null,{\"href\":\"https://github.com/rjcb-commits/nba_archetypes\",\"target\":\"_blank\",\"rel\":\"noreferrer\",\"className\":\"repoLink\",\"children\":\"View on GitHub\"}]]}],[\"$\",\"article\",null,{\"className\":\"wrap prose\",\"dangerouslySetInnerHTML\":{\"__html\":\"$10\"}}],\"$L11\"]}]\n"])</script><script>self.__next_f.push([1,"11:[\"$\",\"footer\",null,{\"className\":\"footer wrap\",\"children\":[[\"$\",\"div\",null,{\"children\":[\"© \",2026,\" Raymond Jack\"]}],[\"$\",\"div\",null,{\"className\":\"footerMeta\",\"children\":\"Built with Next.js\"}]]}]\n"])</script></body></html>

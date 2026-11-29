@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="en" class="inter_c15e96cb-module__0bjUvq__variable instrument_serif_ef0c012d-module__w-V2xW__variable"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" href="/_next/static/media/83afe278b6a6bb3c-s.p.0q-301v4kxxnr.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2" as="font" crossorigin="" type="font/woff2"/><link rel="stylesheet" href="/_next/static/chunks/074xmq1m8wuyv.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/0ht900cau6_ur.js"/><script src="/_next/static/chunks/06~f4cvc3b8e~.js" async=""></script><script src="/_next/static/chunks/0n~dq4kpx9xxx.js" async=""></script><script src="/_next/static/chunks/turbopack-0cd6qyn3iwjya.js" async=""></script><script src="/_next/static/chunks/0dbhjjzl8qfwv.js" async=""></script><meta name="next-size-adjust" content=""/><title>Stupid Small | Raymond Jack</title><meta name="description" content="AI-powered Android app that breaks scary tasks into stupidly small steps you actually finish."/><link rel="canonical" href="https://rayzjack.com"/><meta property="og:title" content="Stupid Small"/><meta property="og:description" content="AI-powered Android app that breaks scary tasks into stupidly small steps you actually finish."/><meta property="og:url" content="https://rayzjack.com/apps/stupid-small"/><meta property="og:site_name" content="Raymond Jack"/><meta property="og:image" content="https://rayzjack.com/stupid-small-icon.png"/><meta property="og:image:alt" content="Stupid Small icon"/><meta property="og:type" content="article"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Stupid Small"/><meta name="twitter:description" content="AI-powered Android app that breaks scary tasks into stupidly small steps you actually finish."/><meta name="twitter:image" content="https://rayzjack.com/stupid-small-icon.png"/><link rel="icon" href="/favicon.svg"/><script src="/_next/static/chunks/03~yq9q893hmn.js" noModule=""></script></head><body><div hidden=""><!--$--><!--/$--></div><main class="appPage"><div class="wrap appPageHeader"><a href="/" class="backLink">← Back</a></div><article class="wrap prose"><h1>Stupid Small: beat procrastination by going stupidly small</h1>
+<blockquote>
+<p>An AI-powered Android app that breaks scary tasks into stupidly small steps you&#39;ll actually finish. Kotlin + Jetpack Compose, Material 3, on-device persistence, AI-assisted breakdowns.</p>
+</blockquote>
+<p align="center">
+  <img src="/stupid-small-icon.png" width="160" alt="Stupid Small app icon">
+</p>
+
+<p align="center">
+  <img src="/apps/stupid-small/01_launch.png" width="22%" alt="Launch screen">
+  <img src="/apps/stupid-small/03_breakdown.png" width="22%" alt="AI breakdown">
+  <img src="/apps/stupid-small/04_focus.png" width="22%" alt="Focus timer">
+  <img src="/apps/stupid-small/06_stats.png" width="22%" alt="Stats">
+</p>
+
+<hr>
+<h2>Why Stupid Small exists</h2>
+<p>Most &quot;productivity&quot; apps are good at cataloguing tasks. They&#39;re not good at making you start them. You end up with a tagged, sorted backlog you still won&#39;t open, because the tasks themselves are still too big: writing a thesis, cleaning the garage, filing taxes. The problem isn&#39;t organisation. It&#39;s that step one is invisible.</p>
+<p>Stupid Small flips that. Instead of writing down &quot;Write thesis,&quot; you ask the AI to break it apart. It hands back five tiny steps:</p>
+<ol>
+<li>Open the doc and re-read the last paragraph (2 min)</li>
+<li>Write three bullets for the next section (3 min)</li>
+<li>Turn the first bullet into a sentence (3 min)</li>
+<li>Take a 5-minute break, you earned it</li>
+<li>Turn the second bullet into a sentence (3 min)</li>
+</ol>
+<p>That first step is always doable.</p>
+<ul>
+<li><strong>Stupidly small steps.</strong> The AI is system-prompted to aim for 2-5 minute steps and never go over 10 minutes.</li>
+<li><strong>One step at a time.</strong> The focus screen shows only the current step. No list, no scrolling, no checkboxes.</li>
+<li><strong>Wall-clock focus timer.</strong> Picks a duration based on the AI&#39;s estimate. Runs Do Not Disturb while active. Immune to coroutine drift.</li>
+<li><strong>Built-in escape hatch.</strong> If a step still feels too big mid-timer, tap &quot;Break it down&quot; and the AI hands you something even smaller.</li>
+<li><strong>Confetti.</strong> Every finished step gets a celebration.</li>
+</ul>
+<hr>
+<h2>Features</h2>
+<h3>Core loop</h3>
+<ul>
+<li><strong>AI task breakdown</strong> powered by Llama 3.3 70B (Groq) via a Cloudflare Worker proxy. Your API key never leaves the worker.</li>
+<li><strong>Per-step time estimates</strong> the focus timer reads from. A 3-minute step gets a 3-minute timer.</li>
+<li><strong>&quot;Use these steps&quot; → straight into focus.</strong> Save flow drops you on the first step instead of a task list, removing one click between intent and action.</li>
+<li><strong>One-step-at-a-time focus screen</strong> with start/pause/done, current step text, optional task title, and the count &quot;Step 2 of 5&quot;.</li>
+<li><strong>Mid-step breakdown.</strong> Stuck? Tap <strong>Break it down</strong>, get an even smaller AI suggestion, current step is shifted back so the new step fires first.</li>
+<li><strong>Celebration screen</strong> after each step. Confetti, encouragement, and a &quot;next step&quot; button when one exists.</li>
+<li><strong>Recurring tasks.</strong> Mark a task daily or weekly and it auto-clones with fresh micro-steps when complete.</li>
+<li><strong>Soft-delete with undo.</strong> Swipe to delete shows a snackbar; orphans get purged on app launch so a missed dismiss doesn&#39;t leak rows.</li>
+</ul>
+<h3>Built around finishing</h3>
+<ul>
+<li><strong>Wall-clock-based timer.</strong> Tracks elapsed time via <code>System.currentTimeMillis()</code> deltas, not coroutine <code>delay()</code>. Survives doze, app backgrounding, and slow recompositions without drift.</li>
+<li><strong>Auto Do Not Disturb.</strong> Starting the timer flips DnD on; pausing or finishing flips it off. No nagging notifications during focus.</li>
+<li><strong>Leave guard.</strong> Pressing back during an active timer shows a confirmation dialog. Accidental dismiss can&#39;t lose your progress.</li>
+<li><strong>Daily reminder</strong> at a user-picked time (Material 3 time picker, 12-hour with AM/PM display).</li>
+<li><strong>Streak tracking + stats screen.</strong> Total tasks finished, total steps completed, total focus time, current and longest streak.</li>
+</ul>
+<h3>Polish</h3>
+<ul>
+<li><strong>5 hand-tuned colour themes</strong> × light / dark variants (Sunset, Ocean, Forest, Lavender, Rose), each with consistent Material 3 ColorScheme.</li>
+<li><strong>Home-screen widget</strong> (Glance + Material 3) showing the next pending step with one-tap launch into focus.</li>
+<li><strong>Animated boulder + smiling cubes empty state</strong> on the task list.</li>
+<li><strong>Confetti celebration engine.</strong> Particle system with continuous spawn loop, gravity tuned for natural fall, capped at 350-450 live particles to keep frame times tight.</li>
+<li><strong>Premium tier</strong> via Google Play Billing v7. Unlocks a higher AI request quota and is fully optional. The base loop works without it.</li>
+</ul>
+<h3>Privacy</h3>
+<ul>
+<li><strong>Database lives on-device.</strong> Tasks, micro-steps, completion timestamps, and streaks all live in a single Room database in app-private storage.</li>
+<li><strong>AI calls go through a Cloudflare Worker</strong> that proxies to Groq. The worker logs request counts only. No task content is persisted server-side.</li>
+<li><strong>No analytics SDK, no crash reporter, no ad networks.</strong> The only third-party code that runs is Google Play Billing (loaded only if you tap the Premium upgrade button).</li>
+<li><strong>Uninstall removes everything.</strong> No cloud sync, no shadow copy of your tasks living somewhere else.</li>
+</ul>
+<hr>
+<h2>Tech stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Language</td>
+<td>Kotlin 2.0.21</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>Jetpack Compose, Material 3</td>
+</tr>
+<tr>
+<td>Compose BOM</td>
+<td>2024.09.03</td>
+</tr>
+<tr>
+<td>DI</td>
+<td>Hilt 2.52</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>Single-activity, <code>HiltViewModel</code> + <code>StateFlow</code> + <code>mutableStateOf</code></td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>Room 2.6.1 (KSP-generated)</td>
+</tr>
+<tr>
+<td>Background work</td>
+<td>WorkManager 2.9.1 (daily reminder scheduling)</td>
+</tr>
+<tr>
+<td>Home-screen widget</td>
+<td>Glance 1.1.1</td>
+</tr>
+<tr>
+<td>Networking</td>
+<td>OkHttp 4.12 (against a Cloudflare Worker proxy)</td>
+</tr>
+<tr>
+<td>Billing</td>
+<td>Google Play Billing v7.1.1</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>Llama 3.3 70B via Groq, brokered by a Cloudflare Worker</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>AGP 8.7.0, Gradle KTS, R8 minification + resource shrinking</td>
+</tr>
+<tr>
+<td>Min / Target SDK</td>
+<td>26 / 35</td>
+</tr>
+</tbody></table>
+<h3>Architecture overview</h3>
+<pre><code>app/src/main/java/com/stupidsmall/app/
+├── MainActivity.kt
+├── StupidSmallApp.kt          @HiltAndroidApp + WorkManager bootstrap
+├── billing/
+│   └── BillingManager.kt      Play Billing v7 wrapper (subscription product, ack, restore)
+├── data/
+│   ├── ai/
+│   │   └── GeminiApiClient.kt AI client: OkHttp → Cloudflare Worker → Groq (Llama 3.3 70B)
+│   ├── db/
+│   │   ├── AppDatabase.kt     Room DB with TypeConverters
+│   │   ├── TaskDao.kt
+│   │   ├── MicroStepDao.kt
+│   │   └── StreakDao.kt
+│   ├── model/                 @Entity data classes (Task, MicroStep, Streak)
+│   ├── repository/            Single source of truth for DB access
+│   └── TaskTemplates.kt       Built-in starter templates for empty-state demo
+├── di/                        @Module / @InstallIn for Room, OkHttp, repos
+├── notification/
+│   ├── FocusModeManager.kt    NotificationManager.setInterruptionFilter()
+│   ├── NotificationHelper.kt  Channel creation + builders
+│   ├── ReminderManager.kt     Schedules daily WorkManager job at user&#39;s chosen time
+│   └── ReminderWorker.kt      Posts the daily nudge
+├── premium/
+│   └── PremiumManager.kt      SharedPreferences-backed entitlement flag
+├── ui/
+│   ├── Navigation.kt          NavHost + animated transitions per route
+│   ├── theme/                 5 ColorScheme palettes × light + dark
+│   ├── tasklist/              All-tasks screen, drag-to-reorder, swipe-to-delete
+│   ├── addtask/               Two-step flow: title → AI suggestions
+│   ├── focus/                 One-step-at-a-time timer screen
+│   ├── celebration/           Confetti particle engine + post-step screen
+│   ├── stats/                 Lifetime + streak metrics
+│   ├── coach/                 In-app coach (FAQs, tips)
+│   ├── settings/              Theme picker, reminders sheet, premium sheet
+│   ├── onboarding/            3-page first-run flow
+│   └── components/            Shared dialogs + sheets
+├── viewmodel/                 6 HiltViewModels (TaskList, AddTask, Focus,
+│                              Celebration, Stats, Coach)
+├── widget/
+│   ├── TaskWidget.kt          Glance composable for the home-screen widget
+│   └── TaskWidgetReceiver.kt  GlanceAppWidgetReceiver
+└── util/
+</code></pre>
+<h3>Notable design decisions</h3>
+<ul>
+<li><strong>AI proxy, not direct API.</strong> The app never sees Groq credentials. A small Cloudflare Worker holds the API key, validates an app-side shared secret, and forwards prompts. This lets us swap models, rate-limit, or replace providers without an app update.</li>
+<li><strong>Wall-clock timer over coroutine <code>delay</code>.</strong> A 15-minute focus session run with <code>delay(1000)</code> drifts noticeably under doze, recomposition pressure, or app-backgrounding. The current implementation polls <code>System.currentTimeMillis() - startMillis</code> so the displayed remaining time reflects reality, not loop iterations.</li>
+<li><strong>DnD only while running.</strong> The timer flips Do Not Disturb on at start and off at pause, done, or VM <code>onCleared()</code>. Crash mid-session and DnD still gets cleared on next launch. The cleanup runs in <code>onCreate</code> of <code>MainActivity</code> defensively.</li>
+<li><strong>Two-step add-task flow.</strong> Title → AI suggestions on a second screen. Lets users see and tweak steps before committing instead of locking them in. &quot;Use these steps&quot; hands them straight to focus on step 1; &quot;Save without focus&quot; lands them back on the task list.</li>
+<li><strong>Step 1 is always doable.</strong> The AI system prompt aims for 2-5 minute steps, defaults to 5 when unsure, and sets a hard ceiling of 10 minutes. Anything longer gets split. Users can also tap <strong>Break it down</strong> mid-timer to ask for an even smaller version.</li>
+<li><strong>Soft delete + auto-purge.</strong> Swipe-to-delete sets <code>isDeleted = true</code> and shows a snackbar. The active query filters those out. On VM init we purge any rows still flagged from a prior session. Handles &quot;swiped, then force-quit&quot; without leaking data.</li>
+<li><strong>Confetti uses an <code>ArrayList</code> + <code>key(tick)</code>.</strong> Started with <code>mutableStateListOf</code> for ergonomics. Performance tanked at &gt;100 particles. Switched to a plain <code>ArrayList</code> for O(1) swap-remove, but Compose stopped recomposing the canvas. Wrapping the <code>Canvas</code> in <code>key(tick) { … }</code> forces a redraw each animation frame without the SnapshotStateList overhead.</li>
+<li><strong>Glance widget reads from Room directly</strong> via a Hilt-injected repository, not a duplicate persistence layer. Updates fire when <code>WorkManager</code> ticks the reminder or when the user saves a task.</li>
+<li><strong>Single-activity navigation</strong> with route-level transition overrides. Celebrations fade in (more triumphant) while the rest of the app slides horizontally (clear forward and back grammar).</li>
+</ul>
+<hr>
+<h2>Roadmap</h2>
+<p>Ideas under consideration for v1.x:</p>
+<ul>
+<li>Cross-device sync (opt-in, end-to-end encrypted) for users who want it</li>
+<li>Calendar integration to surface &quot;what&#39;s the next stupidly small thing for this meeting prep&quot;</li>
+<li>Voice-first entry. Describe a task aloud, get a breakdown back.</li>
+<li>Smarter recurring tasks (skip-if-completed-yesterday, custom RRULEs)</li>
+<li>Wear OS focus timer companion</li>
+</ul>
+<hr>
+<h2>Built by</h2>
+<p>Made by <a href="https://github.com/rjcb-commits">@rjcb-commits</a>. If Stupid Small helps you finish something you&#39;d been avoiding, that&#39;s the goal.</p>
+</article><footer class="footer wrap"><div>© <!-- -->2026<!-- --> Raymond Jack</div><div class="footerMeta">Built with Next.js</div></footer></main><!--$--><!--/$--><script src="/_next/static/chunks/0ht900cau6_ur.js" id="_R_" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:I[39756,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"default\"]\n3:I[37457,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"default\"]\n5:I[97367,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"OutletBoundary\"]\n6:\"$Sreact.suspense\"\n9:I[97367,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"ViewportBoundary\"]\nb:I[97367,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"MetadataBoundary\"]\nd:I[68027,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"default\",1]\n:HL[\"/_next/static/chunks/074xmq1m8wuyv.css\",\"style\"]\n:HL[\"/_next/static/media/83afe278b6a6bb3c-s.p.0q-301v4kxxnr.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n"])</script><script>self.__next_f.push([1,"0:{\"P\":null,\"c\":[\"\",\"apps\",\"stupid-small\"],\"q\":\"\",\"i\":false,\"f\":[[[\"\",{\"children\":[\"apps\",{\"children\":[\"stupid-small\",{\"children\":[\"__PAGE__\",{}]}]}]},\"$undefined\",\"$undefined\",16],[[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/074xmq1m8wuyv.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/0dbhjjzl8qfwv.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"className\":\"inter_c15e96cb-module__0bjUvq__variable instrument_serif_ef0c012d-module__w-V2xW__variable\",\"children\":[\"$\",\"body\",null,{\"children\":[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]}]}]]}],{\"children\":[[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],{\"children\":[[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L2\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L3\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],{\"children\":[[\"$\",\"$1\",\"c\",{\"children\":[\"$L4\",null,[\"$\",\"$L5\",null,{\"children\":[\"$\",\"$6\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@7\"}]}]]}],{},null,false,null]},null,false,\"$@8\"]},null,false,\"$@8\"]},null,false,null],[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$L9\",null,{\"children\":\"$La\"}],[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$Lb\",null,{\"children\":[\"$\",\"$6\",null,{\"name\":\"Next.Metadata\",\"children\":\"$Lc\"}]}]}],[\"$\",\"meta\",null,{\"name\":\"next-size-adjust\",\"content\":\"\"}]]}],false]],\"m\":\"$undefined\",\"G\":[\"$d\",[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/074xmq1m8wuyv.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]]],\"S\":true,\"h\":null,\"s\":\"$undefined\",\"l\":\"$undefined\",\"p\":\"$undefined\",\"d\":\"$undefined\",\"b\":\"8mNu3Lv1cLYmUweBJ0XTt\"}\n"])</script><script>self.__next_f.push([1,"e:[]\n8:\"$We\"\n"])</script><script>self.__next_f.push([1,"a:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\n"])</script><script>self.__next_f.push([1,"f:I[27201,[\"/_next/static/chunks/0dbhjjzl8qfwv.js\"],\"IconMark\"]\n7:null\nc:[[\"$\",\"title\",\"0\",{\"children\":\"Stupid Small | Raymond Jack\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"AI-powered Android app that breaks scary tasks into stupidly small steps you actually finish.\"}],[\"$\",\"link\",\"2\",{\"rel\":\"canonical\",\"href\":\"https://rayzjack.com\"}],[\"$\",\"meta\",\"3\",{\"property\":\"og:title\",\"content\":\"Stupid Small\"}],[\"$\",\"meta\",\"4\",{\"property\":\"og:description\",\"content\":\"AI-powered Android app that breaks scary tasks into stupidly small steps you actually finish.\"}],[\"$\",\"meta\",\"5\",{\"property\":\"og:url\",\"content\":\"https://rayzjack.com/apps/stupid-small\"}],[\"$\",\"meta\",\"6\",{\"property\":\"og:site_name\",\"content\":\"Raymond Jack\"}],[\"$\",\"meta\",\"7\",{\"property\":\"og:image\",\"content\":\"https://rayzjack.com/stupid-small-icon.png\"}],[\"$\",\"meta\",\"8\",{\"property\":\"og:image:alt\",\"content\":\"Stupid Small icon\"}],[\"$\",\"meta\",\"9\",{\"property\":\"og:type\",\"content\":\"article\"}],[\"$\",\"meta\",\"10\",{\"name\":\"twitter:card\",\"content\":\"summary_large_image\"}],[\"$\",\"meta\",\"11\",{\"name\":\"twitter:title\",\"content\":\"Stupid Small\"}],[\"$\",\"meta\",\"12\",{\"name\":\"twitter:description\",\"content\":\"AI-powered Android app that breaks scary tasks into stupidly small steps you actually finish.\"}],[\"$\",\"meta\",\"13\",{\"name\":\"twitter:image\",\"content\":\"https://rayzjack.com/stupid-small-icon.png\"}],[\"$\",\"link\",\"14\",{\"rel\":\"icon\",\"href\":\"/favicon.svg\"}],[\"$\",\"$Lf\",\"15\",{}]]\n"])</script><script>self.__next_f.push([1,"10:T324a,"])</script><script>self.__next_f.push([1,"\u003ch1\u003eStupid Small: beat procrastination by going stupidly small\u003c/h1\u003e\n\u003cblockquote\u003e\n\u003cp\u003eAn AI-powered Android app that breaks scary tasks into stupidly small steps you\u0026#39;ll actually finish. Kotlin + Jetpack Compose, Material 3, on-device persistence, AI-assisted breakdowns.\u003c/p\u003e\n\u003c/blockquote\u003e\n\u003cp align=\"center\"\u003e\n  \u003cimg src=\"/stupid-small-icon.png\" width=\"160\" alt=\"Stupid Small app icon\"\u003e\n\u003c/p\u003e\n\n\u003cp align=\"center\"\u003e\n  \u003cimg src=\"/apps/stupid-small/01_launch.png\" width=\"22%\" alt=\"Launch screen\"\u003e\n  \u003cimg src=\"/apps/stupid-small/03_breakdown.png\" width=\"22%\" alt=\"AI breakdown\"\u003e\n  \u003cimg src=\"/apps/stupid-small/04_focus.png\" width=\"22%\" alt=\"Focus timer\"\u003e\n  \u003cimg src=\"/apps/stupid-small/06_stats.png\" width=\"22%\" alt=\"Stats\"\u003e\n\u003c/p\u003e\n\n\u003chr\u003e\n\u003ch2\u003eWhy Stupid Small exists\u003c/h2\u003e\n\u003cp\u003eMost \u0026quot;productivity\u0026quot; apps are good at cataloguing tasks. They\u0026#39;re not good at making you start them. You end up with a tagged, sorted backlog you still won\u0026#39;t open, because the tasks themselves are still too big: writing a thesis, cleaning the garage, filing taxes. The problem isn\u0026#39;t organisation. It\u0026#39;s that step one is invisible.\u003c/p\u003e\n\u003cp\u003eStupid Small flips that. Instead of writing down \u0026quot;Write thesis,\u0026quot; you ask the AI to break it apart. It hands back five tiny steps:\u003c/p\u003e\n\u003col\u003e\n\u003cli\u003eOpen the doc and re-read the last paragraph (2 min)\u003c/li\u003e\n\u003cli\u003eWrite three bullets for the next section (3 min)\u003c/li\u003e\n\u003cli\u003eTurn the first bullet into a sentence (3 min)\u003c/li\u003e\n\u003cli\u003eTake a 5-minute break, you earned it\u003c/li\u003e\n\u003cli\u003eTurn the second bullet into a sentence (3 min)\u003c/li\u003e\n\u003c/ol\u003e\n\u003cp\u003eThat first step is always doable.\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eStupidly small steps.\u003c/strong\u003e The AI is system-prompted to aim for 2-5 minute steps and never go over 10 minutes.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eOne step at a time.\u003c/strong\u003e The focus screen shows only the current step. No list, no scrolling, no checkboxes.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eWall-clock focus timer.\u003c/strong\u003e Picks a duration based on the AI\u0026#39;s estimate. Runs Do Not Disturb while active. Immune to coroutine drift.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eBuilt-in escape hatch.\u003c/strong\u003e If a step still feels too big mid-timer, tap \u0026quot;Break it down\u0026quot; and the AI hands you something even smaller.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eConfetti.\u003c/strong\u003e Every finished step gets a celebration.\u003c/li\u003e\n\u003c/ul\u003e\n\u003chr\u003e\n\u003ch2\u003eFeatures\u003c/h2\u003e\n\u003ch3\u003eCore loop\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eAI task breakdown\u003c/strong\u003e powered by Llama 3.3 70B (Groq) via a Cloudflare Worker proxy. Your API key never leaves the worker.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003ePer-step time estimates\u003c/strong\u003e the focus timer reads from. A 3-minute step gets a 3-minute timer.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003e\u0026quot;Use these steps\u0026quot; → straight into focus.\u003c/strong\u003e Save flow drops you on the first step instead of a task list, removing one click between intent and action.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eOne-step-at-a-time focus screen\u003c/strong\u003e with start/pause/done, current step text, optional task title, and the count \u0026quot;Step 2 of 5\u0026quot;.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eMid-step breakdown.\u003c/strong\u003e Stuck? Tap \u003cstrong\u003eBreak it down\u003c/strong\u003e, get an even smaller AI suggestion, current step is shifted back so the new step fires first.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eCelebration screen\u003c/strong\u003e after each step. Confetti, encouragement, and a \u0026quot;next step\u0026quot; button when one exists.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eRecurring tasks.\u003c/strong\u003e Mark a task daily or weekly and it auto-clones with fresh micro-steps when complete.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eSoft-delete with undo.\u003c/strong\u003e Swipe to delete shows a snackbar; orphans get purged on app launch so a missed dismiss doesn\u0026#39;t leak rows.\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003eBuilt around finishing\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eWall-clock-based timer.\u003c/strong\u003e Tracks elapsed time via \u003ccode\u003eSystem.currentTimeMillis()\u003c/code\u003e deltas, not coroutine \u003ccode\u003edelay()\u003c/code\u003e. Survives doze, app backgrounding, and slow recompositions without drift.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eAuto Do Not Disturb.\u003c/strong\u003e Starting the timer flips DnD on; pausing or finishing flips it off. No nagging notifications during focus.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eLeave guard.\u003c/strong\u003e Pressing back during an active timer shows a confirmation dialog. Accidental dismiss can\u0026#39;t lose your progress.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eDaily reminder\u003c/strong\u003e at a user-picked time (Material 3 time picker, 12-hour with AM/PM display).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eStreak tracking + stats screen.\u003c/strong\u003e Total tasks finished, total steps completed, total focus time, current and longest streak.\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003ePolish\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003e5 hand-tuned colour themes\u003c/strong\u003e × light / dark variants (Sunset, Ocean, Forest, Lavender, Rose), each with consistent Material 3 ColorScheme.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eHome-screen widget\u003c/strong\u003e (Glance + Material 3) showing the next pending step with one-tap launch into focus.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eAnimated boulder + smiling cubes empty state\u003c/strong\u003e on the task list.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eConfetti celebration engine.\u003c/strong\u003e Particle system with continuous spawn loop, gravity tuned for natural fall, capped at 350-450 live particles to keep frame times tight.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003ePremium tier\u003c/strong\u003e via Google Play Billing v7. Unlocks a higher AI request quota and is fully optional. The base loop works without it.\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch3\u003ePrivacy\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eDatabase lives on-device.\u003c/strong\u003e Tasks, micro-steps, completion timestamps, and streaks all live in a single Room database in app-private storage.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eAI calls go through a Cloudflare Worker\u003c/strong\u003e that proxies to Groq. The worker logs request counts only. No task content is persisted server-side.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eNo analytics SDK, no crash reporter, no ad networks.\u003c/strong\u003e The only third-party code that runs is Google Play Billing (loaded only if you tap the Premium upgrade button).\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eUninstall removes everything.\u003c/strong\u003e No cloud sync, no shadow copy of your tasks living somewhere else.\u003c/li\u003e\n\u003c/ul\u003e\n\u003chr\u003e\n\u003ch2\u003eTech stack\u003c/h2\u003e\n\u003ctable\u003e\n\u003cthead\u003e\n\u003ctr\u003e\n\u003cth\u003eLayer\u003c/th\u003e\n\u003cth\u003eTechnology\u003c/th\u003e\n\u003c/tr\u003e\n\u003c/thead\u003e\n\u003ctbody\u003e\u003ctr\u003e\n\u003ctd\u003eLanguage\u003c/td\u003e\n\u003ctd\u003eKotlin 2.0.21\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eUI\u003c/td\u003e\n\u003ctd\u003eJetpack Compose, Material 3\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eCompose BOM\u003c/td\u003e\n\u003ctd\u003e2024.09.03\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eDI\u003c/td\u003e\n\u003ctd\u003eHilt 2.52\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eArchitecture\u003c/td\u003e\n\u003ctd\u003eSingle-activity, \u003ccode\u003eHiltViewModel\u003c/code\u003e + \u003ccode\u003eStateFlow\u003c/code\u003e + \u003ccode\u003emutableStateOf\u003c/code\u003e\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003ePersistence\u003c/td\u003e\n\u003ctd\u003eRoom 2.6.1 (KSP-generated)\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eBackground work\u003c/td\u003e\n\u003ctd\u003eWorkManager 2.9.1 (daily reminder scheduling)\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eHome-screen widget\u003c/td\u003e\n\u003ctd\u003eGlance 1.1.1\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eNetworking\u003c/td\u003e\n\u003ctd\u003eOkHttp 4.12 (against a Cloudflare Worker proxy)\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eBilling\u003c/td\u003e\n\u003ctd\u003eGoogle Play Billing v7.1.1\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eAI\u003c/td\u003e\n\u003ctd\u003eLlama 3.3 70B via Groq, brokered by a Cloudflare Worker\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eBuild\u003c/td\u003e\n\u003ctd\u003eAGP 8.7.0, Gradle KTS, R8 minification + resource shrinking\u003c/td\u003e\n\u003c/tr\u003e\n\u003ctr\u003e\n\u003ctd\u003eMin / Target SDK\u003c/td\u003e\n\u003ctd\u003e26 / 35\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\u003c/table\u003e\n\u003ch3\u003eArchitecture overview\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003eapp/src/main/java/com/stupidsmall/app/\n├── MainActivity.kt\n├── StupidSmallApp.kt          @HiltAndroidApp + WorkManager bootstrap\n├── billing/\n│   └── BillingManager.kt      Play Billing v7 wrapper (subscription product, ack, restore)\n├── data/\n│   ├── ai/\n│   │   └── GeminiApiClient.kt AI client: OkHttp → Cloudflare Worker → Groq (Llama 3.3 70B)\n│   ├── db/\n│   │   ├── AppDatabase.kt     Room DB with TypeConverters\n│   │   ├── TaskDao.kt\n│   │   ├── MicroStepDao.kt\n│   │   └── StreakDao.kt\n│   ├── model/                 @Entity data classes (Task, MicroStep, Streak)\n│   ├── repository/            Single source of truth for DB access\n│   └── TaskTemplates.kt       Built-in starter templates for empty-state demo\n├── di/                        @Module / @InstallIn for Room, OkHttp, repos\n├── notification/\n│   ├── FocusModeManager.kt    NotificationManager.setInterruptionFilter()\n│   ├── NotificationHelper.kt  Channel creation + builders\n│   ├── ReminderManager.kt     Schedules daily WorkManager job at user\u0026#39;s chosen time\n│   └── ReminderWorker.kt      Posts the daily nudge\n├── premium/\n│   └── PremiumManager.kt      SharedPreferences-backed entitlement flag\n├── ui/\n│   ├── Navigation.kt          NavHost + animated transitions per route\n│   ├── theme/                 5 ColorScheme palettes × light + dark\n│   ├── tasklist/              All-tasks screen, drag-to-reorder, swipe-to-delete\n│   ├── addtask/               Two-step flow: title → AI suggestions\n│   ├── focus/                 One-step-at-a-time timer screen\n│   ├── celebration/           Confetti particle engine + post-step screen\n│   ├── stats/                 Lifetime + streak metrics\n│   ├── coach/                 In-app coach (FAQs, tips)\n│   ├── settings/              Theme picker, reminders sheet, premium sheet\n│   ├── onboarding/            3-page first-run flow\n│   └── components/            Shared dialogs + sheets\n├── viewmodel/                 6 HiltViewModels (TaskList, AddTask, Focus,\n│                              Celebration, Stats, Coach)\n├── widget/\n│   ├── TaskWidget.kt          Glance composable for the home-screen widget\n│   └── TaskWidgetReceiver.kt  GlanceAppWidgetReceiver\n└── util/\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch3\u003eNotable design decisions\u003c/h3\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cstrong\u003eAI proxy, not direct API.\u003c/strong\u003e The app never sees Groq credentials. A small Cloudflare Worker holds the API key, validates an app-side shared secret, and forwards prompts. This lets us swap models, rate-limit, or replace providers without an app update.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eWall-clock timer over coroutine \u003ccode\u003edelay\u003c/code\u003e.\u003c/strong\u003e A 15-minute focus session run with \u003ccode\u003edelay(1000)\u003c/code\u003e drifts noticeably under doze, recomposition pressure, or app-backgrounding. The current implementation polls \u003ccode\u003eSystem.currentTimeMillis() - startMillis\u003c/code\u003e so the displayed remaining time reflects reality, not loop iterations.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eDnD only while running.\u003c/strong\u003e The timer flips Do Not Disturb on at start and off at pause, done, or VM \u003ccode\u003eonCleared()\u003c/code\u003e. Crash mid-session and DnD still gets cleared on next launch. The cleanup runs in \u003ccode\u003eonCreate\u003c/code\u003e of \u003ccode\u003eMainActivity\u003c/code\u003e defensively.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eTwo-step add-task flow.\u003c/strong\u003e Title → AI suggestions on a second screen. Lets users see and tweak steps before committing instead of locking them in. \u0026quot;Use these steps\u0026quot; hands them straight to focus on step 1; \u0026quot;Save without focus\u0026quot; lands them back on the task list.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eStep 1 is always doable.\u003c/strong\u003e The AI system prompt aims for 2-5 minute steps, defaults to 5 when unsure, and sets a hard ceiling of 10 minutes. Anything longer gets split. Users can also tap \u003cstrong\u003eBreak it down\u003c/strong\u003e mid-timer to ask for an even smaller version.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eSoft delete + auto-purge.\u003c/strong\u003e Swipe-to-delete sets \u003ccode\u003eisDeleted = true\u003c/code\u003e and shows a snackbar. The active query filters those out. On VM init we purge any rows still flagged from a prior session. Handles \u0026quot;swiped, then force-quit\u0026quot; without leaking data.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eConfetti uses an \u003ccode\u003eArrayList\u003c/code\u003e + \u003ccode\u003ekey(tick)\u003c/code\u003e.\u003c/strong\u003e Started with \u003ccode\u003emutableStateListOf\u003c/code\u003e for ergonomics. Performance tanked at \u0026gt;100 particles. Switched to a plain \u003ccode\u003eArrayList\u003c/code\u003e for O(1) swap-remove, but Compose stopped recomposing the canvas. Wrapping the \u003ccode\u003eCanvas\u003c/code\u003e in \u003ccode\u003ekey(tick) { … }\u003c/code\u003e forces a redraw each animation frame without the SnapshotStateList overhead.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eGlance widget reads from Room directly\u003c/strong\u003e via a Hilt-injected repository, not a duplicate persistence layer. Updates fire when \u003ccode\u003eWorkManager\u003c/code\u003e ticks the reminder or when the user saves a task.\u003c/li\u003e\n\u003cli\u003e\u003cstrong\u003eSingle-activity navigation\u003c/strong\u003e with route-level transition overrides. Celebrations fade in (more triumphant) while the rest of the app slides horizontally (clear forward and back grammar).\u003c/li\u003e\n\u003c/ul\u003e\n\u003chr\u003e\n\u003ch2\u003eRoadmap\u003c/h2\u003e\n\u003cp\u003eIdeas under consideration for v1.x:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003eCross-device sync (opt-in, end-to-end encrypted) for users who want it\u003c/li\u003e\n\u003cli\u003eCalendar integration to surface \u0026quot;what\u0026#39;s the next stupidly small thing for this meeting prep\u0026quot;\u003c/li\u003e\n\u003cli\u003eVoice-first entry. Describe a task aloud, get a breakdown back.\u003c/li\u003e\n\u003cli\u003eSmarter recurring tasks (skip-if-completed-yesterday, custom RRULEs)\u003c/li\u003e\n\u003cli\u003eWear OS focus timer companion\u003c/li\u003e\n\u003c/ul\u003e\n\u003chr\u003e\n\u003ch2\u003eBuilt by\u003c/h2\u003e\n\u003cp\u003eMade by \u003ca href=\"https://github.com/rjcb-commits\"\u003e@rjcb-commits\u003c/a\u003e. If Stupid Small helps you finish something you\u0026#39;d been avoiding, that\u0026#39;s the goal.\u003c/p\u003e\n"])</script><script>self.__next_f.push([1,"4:[\"$\",\"main\",null,{\"className\":\"appPage\",\"children\":[[\"$\",\"div\",null,{\"className\":\"wrap appPageHeader\",\"children\":[\"$\",\"a\",null,{\"href\":\"/\",\"className\":\"backLink\",\"children\":\"← Back\"}]}],[\"$\",\"article\",null,{\"className\":\"wrap prose\",\"dangerouslySetInnerHTML\":{\"__html\":\"$10\"}}],\"$L11\"]}]\n"])</script><script>self.__next_f.push([1,"11:[\"$\",\"footer\",null,{\"className\":\"footer wrap\",\"children\":[[\"$\",\"div\",null,{\"children\":[\"© \",2026,\" Raymond Jack\"]}],[\"$\",\"div\",null,{\"className\":\"footerMeta\",\"children\":\"Built with Next.js\"}]]}]\n"])</script></body></html>
