@@ -1,0 +1,137 @@
+1:"$Sreact.fragment"
+2:I[39756,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"default"]
+3:I[37457,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"default"]
+5:I[97367,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"OutletBoundary"]
+6:"$Sreact.suspense"
+9:I[97367,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"ViewportBoundary"]
+b:I[97367,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"MetadataBoundary"]
+d:I[68027,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"default",1]
+:HL["/_next/static/chunks/074xmq1m8wuyv.css","style"]
+:HL["/_next/static/media/83afe278b6a6bb3c-s.p.0q-301v4kxxnr.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/e41d5df559864f9e-s.p.0gq7fw9.sy_5..woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+0:{"P":null,"c":["","apps","cfpb-complaints"],"q":"","i":false,"f":[[["",{"children":["apps",{"children":["cfpb-complaints",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/074xmq1m8wuyv.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/0dbhjjzl8qfwv.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"inter_c15e96cb-module__0bjUvq__variable instrument_serif_ef0c012d-module__w-V2xW__variable","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":["$L4",null,["$","$L5",null,{"children":["$","$6",null,{"name":"Next.MetadataOutlet","children":"$@7"}]}]]}],{},null,false,null]},null,false,"$@8"]},null,false,"$@8"]},null,false,null],["$","$1","h",{"children":[null,["$","$L9",null,{"children":"$La"}],["$","div",null,{"hidden":true,"children":["$","$Lb",null,{"children":["$","$6",null,{"name":"Next.Metadata","children":"$Lc"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],false]],"m":"$undefined","G":["$d",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/074xmq1m8wuyv.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"8mNu3Lv1cLYmUweBJ0XTt"}
+e:[]
+8:"$We"
+a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+f:I[27201,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"IconMark"]
+7:null
+c:[["$","title","0",{"children":"CFPB Consumer Complaints Dashboard | Raymond Jack"}],["$","meta","1",{"name":"description","content":"P2P / money-transfer disputes close with monetary relief at 4.96% pooled over five years, vs 14-23% for card products, and sit below every card product in every year. Block / Cash App is the standout outlier."}],["$","link","2",{"rel":"canonical","href":"https://rayzjack.com"}],["$","meta","3",{"property":"og:title","content":"CFPB Consumer Complaints Dashboard"}],["$","meta","4",{"property":"og:description","content":"P2P / money-transfer disputes close with monetary relief at 4.96% pooled over five years, vs 14-23% for card products, and sit below every card product in every year. Block / Cash App is the standout outlier."}],["$","meta","5",{"property":"og:url","content":"https://rayzjack.com/apps/cfpb-complaints"}],["$","meta","6",{"property":"og:site_name","content":"Raymond Jack"}],["$","meta","7",{"property":"og:image","content":"https://rayzjack.com/dash_icon.png"}],["$","meta","8",{"property":"og:image:alt","content":"CFPB Consumer Complaints Dashboard icon"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"CFPB Consumer Complaints Dashboard"}],["$","meta","12",{"name":"twitter:description","content":"P2P / money-transfer disputes close with monetary relief at 4.96% pooled over five years, vs 14-23% for card products, and sit below every card product in every year. Block / Cash App is the standout outlier."}],["$","meta","13",{"name":"twitter:image","content":"https://rayzjack.com/dash_icon.png"}],["$","link","14",{"rel":"icon","href":"/favicon.svg"}],["$","$Lf","15",{}]]
+10:T279c,<h1>CFPB Consumer Complaints Dashboard</h1>
+<blockquote>
+<p>Five years of CFPB data on payment-product complaints. P2P / money-transfer disputes close with monetary relief at a fraction of the rate card disputes do, and they sit below every card product in every year of the window.</p>
+</blockquote>
+<p><strong><a href="https://public.tableau.com/app/profile/ray.jack/viz/CFPBP2PResolutionGap/CFPBP2PComplaints">View the live dashboard →</a></strong></p>
+<hr>
+<h2>The finding</h2>
+<p>Pooled across the full window, P2P / money-transfer disputes close with monetary relief 4.96% of the time. Credit card sits at 14.5%, debit at 18.0%, prepaid at 23.0%.</p>
+<p>One caveat belongs right next to that headline. The 4.96% is a pooled rate, and a single quarter (Q1 2025, covered below) supplies 42.8% of the entire P2P denominator. Drop that quarter and P2P pools to 8.07%; a typical quarter in the window runs 6-9%. So 4.96% is arithmetically correct for the five years as a whole, but it is not the rate a P2P complaint faced in an ordinary quarter.</p>
+<p>The gap is robust to that correction. Year by year, P2P is below every card product in the window without exception:</p>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>P2P</th>
+<th>Credit</th>
+<th>Debit</th>
+<th>Prepaid</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2021</td>
+<td>12.3%</td>
+<td>16.9%</td>
+<td>22.2%</td>
+<td>-</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>9.2%</td>
+<td>18.6%</td>
+<td>19.1%</td>
+<td>-</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>7.6%</td>
+<td>15.4%</td>
+<td>18.4%</td>
+<td>35.6%</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>8.5%</td>
+<td>13.2%</td>
+<td>18.7%</td>
+<td>26.7%</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>2.4%</td>
+<td>12.6%</td>
+<td>15.9%</td>
+<td>14.9%</td>
+</tr>
+</tbody></table>
+<p>Every rate drifts down over the period, P2P included. P2P remains the lowest-rate group in every year shown.</p>
+<p>A regulatory floor is part of the story, though that part is domain context rather than something this dashboard demonstrates. P2P transfers fall under Reg E, which gives consumers narrower recourse on authorized transactions than Reg Z gives card users. The complaint data shows the outcome, not the mechanism.</p>
+<p>What the data does show is that the spread inside the P2P category is very wide. The bottom of the company chart is P2P-native platforms that almost never close a complaint with monetary relief: Early Warning Services / Zelle at 0.00% across 21,527 complaints, Robinhood at 0.00% across 1,832, Block / Cash App at 0.04% across 47,669. Traditional banks running smaller P2P volumes land higher: JPMorgan 4.7%, Wells Fargo 7.0%, Bank of America 20.0%. PayPal, also P2P-native, sits at 11.6%. So &quot;P2P-native&quot; alone does not predict the floor.</p>
+<h2>The Cash App quarter</h2>
+<p>In Q1 2025, P2P complaint volume went from 4,597 the prior quarter to 58,903, a 12.8x jump in the category.</p>
+<p>Two companies account for nearly all of it. Block went from 551 complaints in Q4 2024 to 35,262, a 64x increase, and 59.9% of the quarter&#39;s P2P total. All 35,262 closed with explanation; zero closed with monetary relief. Early Warning Services added 18,058 more (30.7% of the quarter), also entirely explanation-only.</p>
+<p>The arithmetic of the rate drop is worth being precise about, because it runs the opposite way to the intuition. Monetary-relief outcomes did not fall. They rose, from 386 in Q4 2024 to 488 in Q1 2025. The rate fell from 8.40% to 0.83% because the denominator grew 12.8x while the numerator grew 1.3x.</p>
+<p>On timing: in January 2025 the CFPB ordered Block to pay $120M+ in restitution and a $55M penalty over Cash App fraud handling. The order is a matter of public record and it lines up with the quarter. The complaint data alone cannot establish that the order caused the filings, and it says nothing about whether restitution under the order reached consumers. What it does show is that individual complaint outcomes in that quarter did not move: none of Block&#39;s 35,262 were closed with monetary relief.</p>
+<h2>Why I built it</h2>
+<p>I work dispute analytics at a top-10 US bank, which is why the CFPB database interests me: it&#39;s the part of the dispute picture that&#39;s public. This dashboard looks at what gets escalated to the regulator, who it&#39;s filed against, and how it&#39;s recorded as closing. Building it on public data is the only way I can show this kind of work without anything internal leaving the building.</p>
+<h2>What&#39;s in the dashboard</h2>
+<p>Four panels, single screen.</p>
+<p><strong>Headline callout.</strong> The 4.96% pooled number with a one-paragraph summary of the product comparison.</p>
+<p><strong>Monetary relief rate by product.</strong> Horizontal bars, P2P highlighted in red against the three card products in gray. Each bar is labelled with its complaint volume and relief rate.</p>
+<p><strong>Quarterly trend.</strong> Same color treatment, same four products, five years of quarters. End-of-line labels so the chart is readable without a legend.</p>
+<p><strong>Top 10 P2P companies.</strong> Scatter plot, complaint volume on the x-axis and relief rate on the y-axis. Dot size encodes volume. The three near-zero-relief platforms render in red. Block sits as a giant red dot at the bottom-right with an inline annotation on the 2025 enforcement context.</p>
+<h2>Data and method</h2>
+<p>Source: <a href="https://www.consumerfinance.gov/data-research/consumer-complaints/">CFPB Consumer Complaint Database</a>, the federal regulator&#39;s public database of consumer complaints filed against US financial companies.</p>
+<p>Window: 2021-04-27 through 2025-12-31. 493,454 complaints across the four product groups. (The underlying extract runs to April 2026; the dashboard filter stops at year-end 2025.)</p>
+<p>A few definitional choices that matter:</p>
+<p><strong>&quot;Monetary relief&quot;</strong> is <code>Company response to consumer == &quot;Closed with monetary relief&quot;</code>. This is the company&#39;s own recorded response code. It is not a finding of what the consumer was legally owed, and it is not a full accounting of compensation, which can also arrive outside the complaint channel. Non-monetary relief and explanation-only outcomes don&#39;t count. This single field drives the entire dashboard.</p>
+<p><strong>&quot;P2P / money transfer&quot;</strong> is the CFPB product <code>&quot;Money transfer, virtual currency, or money service&quot;</code>. It is broader than peer-to-peer payments: it covers Cash App, Zelle, PayPal and Venmo, but also crypto exchanges, remittance and other money-service businesses. &quot;P2P&quot; is my shorthand for the category, not a precise description of it. It excludes bank-app-internal transfers between two accounts at the same bank.</p>
+<p><strong>&quot;Debit card / unauthorized&quot;</strong> isn&#39;t a native CFPB product; the CFPB doesn&#39;t break debit out, so this slice is mine. It is <code>&quot;Checking or savings account&quot;</code> filtered to two issue codes: the debit-specific <code>&quot;Managing an account&quot; / &quot;Problem using a debit or ATM card&quot;</code> (28,759 complaints), and the broader <code>&quot;Problem with a lender or other company charging your account&quot;</code> (28,124). The second is roughly half the slice and is not debit-card-specific, so read this group as unauthorized-charge complaints on deposit accounts rather than as a clean debit-card cut.</p>
+<p><strong>&quot;Credit card&quot;</strong> combines <code>&quot;Credit card&quot;</code> and the historical <code>&quot;Credit card or prepaid card&quot;</code> dual-label category. CFPB used the dual label through late August 2023 and standalone <code>&quot;Prepaid card&quot;</code> only appears from 2023-08-18. So prepaid is separable from Q3 2023 onward only; before that it is folded into the credit line. The four groups are not cleanly separated across the whole five years, which is why the prepaid row in the table above starts at 2023.</p>
+<p><strong>Top 10 P2P companies</strong> is computed inside a Tableau context filter. Without that, the Top-N filter ranks by overall complaint volume across all products, and legacy banks like JPMorgan dominate the list because of their mortgage and credit-card complaints. Promoting the Product filter to context makes the ranking P2P-native.</p>
+<p><strong>The prepaid spike</strong> in late 2023 / early 2024 is a company-composition effect. American Express supplied most of the monetary-relief records at the peak: in Q1 2024 the overall prepaid rate was 36.97%, and excluding Amex it was 13.39% (Q4 2023: 37.91% overall, 15.72% excluding Amex). What drove Amex&#39;s behavior in those quarters is not something the response data can identify. It is left unannotated on the chart because the product-level comparison doesn&#39;t depend on it; the explanation belongs here rather than on a panel about something else.</p>
+<h2>What this doesn&#39;t show</h2>
+<p>Worth stating plainly, because the numbers invite over-reading:</p>
+<ul>
+<li>These are complaint counts, not transactions or customers. A relief rate among complaints filed does not estimate a platform&#39;s fraud rate or how often it reimburses customers overall.</li>
+<li>Companies self-report the response code. There is no independent verification in the dataset.</li>
+<li>Complaint volume reflects who files, which is shaped by publicity, prompting and platform size, not just underlying harm. The Q1 2025 spike is the clearest example.</li>
+<li>Nothing here isolates cause. The dashboard is descriptive: it shows what was filed, against whom, and how it was recorded as closing.</li>
+</ul>
+<h2>Stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Data prep</td>
+<td>Python (pandas, pyarrow)</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Parquet for Tableau, CSV fallback</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>Tableau Public Desktop</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>Tableau Public</td>
+</tr>
+</tbody></table>
+<h2>Source</h2>
+<p><a href="https://github.com/rjcb-commits/cfpb_complaints_dashboard">github.com/rjcb-commits/cfpb_complaints_dashboard</a></p>
+4:["$","main",null,{"className":"appPage","children":[["$","div",null,{"className":"wrap appPageHeader","children":[["$","a",null,{"href":"/","className":"backLink","children":"← Back"}],["$","a",null,{"href":"https://github.com/rjcb-commits/cfpb_complaints_dashboard","target":"_blank","rel":"noreferrer","className":"repoLink","children":"View on GitHub"}]]}],["$","div",null,{"className":"wrap","style":{"marginBottom":24},"children":["$","div",null,{"style":{"position":"relative","paddingBottom":"72%","height":0,"overflow":"hidden","borderRadius":12,"border":"1px solid var(--border)"},"children":["$","iframe",null,{"src":"https://public.tableau.com/views/CFPBP2PResolutionGap/CFPBP2PComplaints?:embed=y&:display_count=no&:showVizHome=no&:toolbar=no&:tabs=no","title":"CFPB Consumer Complaints Dashboard","style":{"position":"absolute","top":0,"left":0,"width":"100%","height":"100%","border":0},"allow":"fullscreen"}]}]}],["$","article",null,{"className":"wrap prose","dangerouslySetInnerHTML":{"__html":"$10"}}],"$L11"]}]
+11:["$","footer",null,{"className":"footer wrap","children":[["$","div",null,{"children":["© ",2026," Raymond Jack"]}],["$","div",null,{"className":"footerMeta","children":"Built with Next.js"}]]}]

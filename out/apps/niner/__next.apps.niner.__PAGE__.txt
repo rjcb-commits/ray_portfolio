@@ -1,0 +1,168 @@
+1:"$Sreact.fragment"
+2:I[30834,["/_next/static/chunks/0dbhjjzl8qfwv.js","/_next/static/chunks/0o77wco82-9_p.js"],"default"]
+7:I[97367,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"OutletBoundary"]
+8:"$Sreact.suspense"
+:HL["/apps/niner/icon.webp","image"]
+3:T284d,<p align="center">
+  <img src="/apps/niner/main-menu.webp" width="22%" alt="Main menu" loading="lazy" decoding="async">
+  <img src="/apps/niner/game.webp" width="22%" alt="Game in progress" loading="lazy" decoding="async">
+  <img src="/apps/niner/stats.webp" width="22%" alt="Statistics" loading="lazy" decoding="async">
+  <img src="/apps/niner/achievements.webp" width="22%" alt="Achievements" loading="lazy" decoding="async">
+</p>
+
+<hr>
+<h2>Why Niner exists</h2>
+<p>Most sudoku apps on the Play Store bury the puzzle under interstitial ads, &quot;remove ads&quot; upsells, and analytics SDKs that track every cell tap. The puzzle itself is fine. Everything around it isn&#39;t.</p>
+<p>Niner is the opposite. A puzzle, a board, and the time it takes to solve it.</p>
+<ul>
+<li><strong>No ads.</strong> Not even one. No upsells.</li>
+<li><strong>No accounts.</strong> No login, no email, no cloud.</li>
+<li><strong>No internet permission.</strong> The <code>AndroidManifest.xml</code> declares zero <code>&lt;uses-permission&gt;</code> entries. The app cannot make a network call.</li>
+<li><strong>No third-party SDKs.</strong> No analytics, no crash reporters, no ad networks.</li>
+</ul>
+<p>Your puzzles, stats, and achievements live in a single SharedPreferences file on your device. Uninstall the app and they&#39;re gone. No server-side data, no shadow copy.</p>
+<hr>
+<h2>Features</h2>
+<h3>Game</h3>
+<ul>
+<li><strong>5 difficulties.</strong> Beginner, Easy, Medium, Hard, Expert. Each has its own clue-count target and hint cap.</li>
+<li><strong>5 modes</strong><ul>
+<li><strong>Classic.</strong> 3 mistakes, normal hint count</li>
+<li><strong>Strict.</strong> 1 mistake ends the game</li>
+<li><strong>Coach.</strong> Unlimited hints and mistakes (great for learning)</li>
+<li><strong>Speed.</strong> Countdown clock; every correct cell adds 4 seconds</li>
+<li><strong>Killer.</strong> Cages with target sums layered on top of standard sudoku rules</li>
+</ul>
+</li>
+<li><strong>Daily puzzle.</strong> One shared puzzle for every player, every day, with a 12-week activity heatmap and streak tracking</li>
+<li><strong>Per-mode-per-difficulty best-time tracking</strong> + average win time + win rate</li>
+<li><strong>16 achievements</strong> with bundled badge artwork</li>
+</ul>
+<h3>Polish</h3>
+<ul>
+<li><strong>Five hand-tuned colour themes</strong> × light/dark variants (Ember, Electric, Neon Night, Citrus Punch, Hyperdrive)</li>
+<li><strong>Six celebration styles.</strong> Confetti, Fireworks, Bubbles, Cherry Blossoms, Emoji Rain, Minimal</li>
+<li><strong>Wrong entries don&#39;t stick to the board.</strong> They shake and vanish, so the board always reflects what you actually know.</li>
+<li><strong>Peer + same-digit highlighting</strong> for quick visual scanning</li>
+<li><strong>Daily-streak heatmap</strong> with empty-state preview grid</li>
+<li><strong>Animated mini-grid loader</strong> during puzzle generation</li>
+<li><strong>Sequenced sound chimes</strong> via Android&#39;s <code>ToneGenerator</code> (no bundled audio assets)</li>
+<li><strong>Loss-reason-aware celebrations.</strong> Gave-up, mistake-limit, and Speed-timeout each get their own title, subtitle, and emoji.</li>
+<li><strong>Cage-aware hints in Killer.</strong> When the cage constraint alone narrows a cell to one digit, the hint dialog explains in cage terms instead of pretending it&#39;s a regular naked single.</li>
+<li><strong>Optional auto rule-out.</strong> Dims pad digits that can&#39;t go in the selected cell. Off by default, for pure deduction.</li>
+<li><strong>Tablet and landscape layout.</strong> Board on the left, controls on the right.</li>
+</ul>
+<h3>Accessibility</h3>
+<ul>
+<li><strong>Colour-blind palette</strong> option (amber for hints, dark orange for errors, dot pattern in the heatmap)</li>
+<li><strong>Large-text toggle</strong> for cell values + notes</li>
+<li><strong>Centered-notes</strong> layout option for users who prefer single-row pencil marks</li>
+<li><strong>TalkBack semantic overlay</strong> on the board canvas. Every cell announces row, column, current value, and (in Killer) cage sum.</li>
+<li><strong>Light + dark mode</strong> controlled by system or pinned to either</li>
+</ul>
+<hr>
+<h2>Tech stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Language</td>
+<td>Kotlin 2.0.21</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>Jetpack Compose, Material 3</td>
+</tr>
+<tr>
+<td>Compose BOM</td>
+<td>2024.09.03</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>Single-activity, <code>AndroidViewModel</code> + <code>StateFlow</code> + <code>mutableStateOf</code></td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td><code>SharedPreferences</code> + <code>org.json</code> (no Room, no DataStore)</td>
+</tr>
+<tr>
+<td>Concurrency</td>
+<td>Kotlin Coroutines</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>AGP 8.7.0, Gradle KTS, R8 minification + resource shrinking</td>
+</tr>
+<tr>
+<td>Min / Target SDK</td>
+<td>26 / 35</td>
+</tr>
+</tbody></table>
+<h3>Architecture overview</h3>
+<pre><code>app/src/main/java/com/ninersudoku/
+├── MainActivity.kt
+├── achievements/      Achievement enum + AchievementManager (StateFlow + persistence)
+├── daily/             DailyManager (deterministic per-date seed, streak tracking)
+├── game/
+│   ├── Board.kt       Immutable 9×9 board with conflict detection
+│   ├── Cell.kt        Cell with value, given/hint flags, pencil notes
+│   ├── Difficulty.kt  Per-level clue counts + hint caps
+│   ├── GameMode.kt    Mode enum with display name + description
+│   ├── Generator.kt   Classic puzzle generator with uniqueness check
+│   ├── Solver.kt      Bitmask backtracking with MRV
+│   ├── HintEngine.kt  Naked + hidden singles + cage-aware hints
+│   └── Killer.kt      2- or 3-cell cage generator + Killer-aware solver
+├── onboarding/        OnboardingManager (3-page first-run experience)
+├── persistence/       SaveManager (in-progress game serialisation)
+├── prefs/             DisplayPreferences (a11y + behaviour toggles)
+├── sound/             SoundManager (ToneGenerator-based chimes)
+├── stats/             StatsManager + per-mode best-time tracking
+├── viewmodel/         GameViewModel: single source of state truth
+└── ui/
+    ├── BoardView.kt        Canvas-rendered grid + transparent semantics overlay for TalkBack
+    ├── NumberPad.kt        Digit pad with remaining counts + tap/long-press
+    ├── DifficultyScreen.kt Main menu (Daily, Continue, Mode picker, difficulty cards)
+    ├── GameScreen.kt       Top bar + board + actions + pause + hint dialog + celebration
+    ├── StatsScreen.kt      Hero card + summary + heatmap + per-difficulty cards + achievements
+    ├── OnboardingScreen.kt 3-page intro
+    ├── AboutScreen.kt
+    ├── celebration/        Particle engine + style preview
+    ├── components/         SettingsSheet (themes, modes, a11y)
+    └── theme/              5 colour palettes × light + dark
+</code></pre>
+<h3>Notable design decisions</h3>
+<ul>
+<li><strong>No external state library.</strong> ViewModel + <code>StateFlow</code> + <code>mutableStateOf</code> is enough for a single-activity Compose app. Adding Hilt, Koin, or Room would have inflated the APK with no real benefit for this scope.</li>
+<li><strong><code>org.json</code> over <code>kotlinx.serialization</code>.</strong> The persistence surface is small (saved game, stats, achievements). <code>org.json</code> ships with Android and saves an entire serialisation plugin from being added to the build.</li>
+<li><strong>Wrong entries shake but don&#39;t stick.</strong> A wrong digit increments the mistake counter and triggers a board shake, but the cell stays empty. Removes the awkward &quot;I see a 7 here but I know it&#39;s wrong, do I leave it?&quot; loop.</li>
+<li><strong>Killer cages are strictly 2 or 3 cells.</strong> Single-cell cages would double as pre-filled givens and dilute the Killer identity. Larger cages slow the solve loop without adding interesting reasoning. Strict 2- or 3-cell cages keep deductions tractable. A topology-trapped orphan triggers a regen rather than a 4-cell exception.</li>
+<li><strong>Killer uses fewer starting clues than Classic</strong> at the same difficulty (32 vs 50 at Beginner, 17 vs 24 at Expert). Cage sums carry part of the deduction load.</li>
+<li><strong>The Killer hint engine is cage-aware.</strong> When the cage constraint alone narrows a cell to one digit, the hint dialog explains in cage terms (&quot;This cage needs 14. With 9 already in, the last cell must be 5&quot;) instead of pretending it&#39;s a standard naked single.</li>
+<li><strong>&quot;New puzzle&quot; generates fresh, never restarts the same puzzle.</strong> A &quot;restart this puzzle&quot; button would let players pre-scout, then run again to fake a best time or unlock Perfectionist/Flawless cheaply. The overflow menu always ships a different puzzle.</li>
+<li><strong>Process-death restore via <code>SharedPreferences</code>.</strong> Every cell entry persists the full game state to a single key (<code>saved_game</code>). <code>am force-stop</code> + relaunch lands the player on the menu with a Continue card pointing at the exact board they left.</li>
+<li><strong>Adaptive launcher icon</strong> with dedicated <code>mipmap-anydpi-v26</code> background colour matching the splash screen, so no flicker on cold launch.</li>
+</ul>
+<p>Build and release-signing steps are in the <a href="https://github.com/rjcb-commits/niner_sudoku#build">repo README</a>.</p>
+<hr>
+<h2>Roadmap</h2>
+<p>Things deferred for v1.x:</p>
+<ul>
+<li>Smarter hint techniques (naked pair, X-Wing) for Hard / Expert</li>
+<li>Per-mode-per-difficulty win counts (the &quot;Cage Master&quot; achievement currently uses &quot;won Killer at all 5 difficulties&quot; as a proxy for &quot;won 10 Killer puzzles&quot;)</li>
+<li>Localisation. Strings are inline; needs extraction to <code>strings.xml</code> first</li>
+</ul>
+<hr>
+<h2>License</h2>
+<p><a href="https://github.com/rjcb-commits/niner_sudoku/blob/main/LICENSE">MIT</a>. Fork it, learn from it, remix it.</p>
+<hr>
+<h2>Credits</h2>
+<p>Built solo by <strong>Raymond Jack</strong>. Made for people who love sudoku.</p>
+0:{"rsc":["$","$1","c",{"children":[["$","main",null,{"className":"appPage","children":[["$","div",null,{"className":"wrap appPageHeader","children":[["$","a",null,{"href":"/","className":"backLink","children":"← Back"}],["$","a",null,{"href":"https://github.com/rjcb-commits/niner_sudoku","target":"_blank","rel":"noreferrer","className":"repoLink","children":"View on GitHub"}]]}],["$","header",null,{"className":"wrap appIntro","children":[["$","img",null,{"className":"appIntroIcon","src":"/apps/niner/icon.webp","width":72,"height":72,"alt":""}],["$","div",null,{"children":[["$","h1",null,{"children":"Niner: the daily sudoku"}],["$","p",null,{"className":"appIntroTagline","children":"A clean, calm sudoku for Android. One daily puzzle, five modes, zero ads, zero tracking."}],["$","div",null,{"className":"appIntroCta","children":[["$","a",null,{"className":"btn primary","href":"https://play.google.com/store/apps/details?id=com.ninersudoku","target":"_blank","rel":"noreferrer","children":"Get it on Google Play"}],["$","span",null,{"className":"appIntroNote","children":"Published on Google Play as nyznah"}]]}]]}]]}],["$","$L2",null,{"playUrl":"https://play.google.com/store/apps/details?id=com.ninersudoku"}],["$","article",null,{"className":"wrap prose","dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4"]}],["$L5"],"$L6"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"8mNu3Lv1cLYmUweBJ0XTt"}
+4:["$","footer",null,{"className":"footer wrap","children":[["$","div",null,{"children":["© ",2026," Raymond Jack"]}],["$","div",null,{"className":"footerMeta","children":"Built with Next.js"}]]}]
+5:["$","script","script-0",{"src":"/_next/static/chunks/0o77wco82-9_p.js","async":true}]
+6:["$","$L7",null,{"children":["$","$8",null,{"name":"Next.MetadataOutlet","children":"$@9"}]}]
+9:null

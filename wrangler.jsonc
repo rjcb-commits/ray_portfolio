@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rayzjack",
+  "account_id": "5d8d0098ed9f1b845682a8e48422af44",
+  "compatibility_date": "2026-11-01",
+  // Static export (next build -> out/). Static asset requests are free on Cloudflare.
+  "assets": { "directory": "./out", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" }
+}

@@ -1,0 +1,109 @@
+1:"$Sreact.fragment"
+5:I[97367,["/_next/static/chunks/0dbhjjzl8qfwv.js"],"OutletBoundary"]
+6:"$Sreact.suspense"
+:HL["/apps/loan-default/hero.png","image"]
+2:T1844,<h1>Loan Default Predictor</h1>
+<blockquote>
+<p>LightGBM model that estimates default probability for Lending Club personal loans, with a live Streamlit app you can poke at.</p>
+</blockquote>
+<p><strong><a href="https://loandefaultpredictor-rayjackcb.streamlit.app">Try the live demo →</a></strong></p>
+<hr>
+<h2>Why I built it</h2>
+<p>Most of my professional ML work is on regulated banking data and can&#39;t go on a portfolio. This project rebuilds the same shape of problem on a public dataset: tabular credit features at origination, gradient-boosted tree, binary default outcome.</p>
+<hr>
+<h2>Stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Language</td>
+<td>Python 3.12</td>
+</tr>
+<tr>
+<td>Modeling</td>
+<td>LightGBM 4.5</td>
+</tr>
+<tr>
+<td>Tooling</td>
+<td>scikit-learn, pandas, numpy</td>
+</tr>
+<tr>
+<td>App</td>
+<td>Streamlit</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>Streamlit Community Cloud</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>The dataset</h2>
+<p>Lending Club&#39;s accepted-loans dataset on Kaggle. About 2.2M approved loans from 2007 through 2018 Q4, with final outcomes and the features that were known at origination. Roughly 80% paid off, 20% charged off.</p>
+<hr>
+<h2>Feature engineering</h2>
+<p>The whole project lives or dies here.</p>
+<p><strong>The leakage trap.</strong> Lending Club&#39;s data includes columns like <code>total_pymnt</code>, <code>recoveries</code>, <code>last_pymnt_d</code>, <code>out_prncp</code>. These only get populated <em>after</em> a loan defaults. Leave them in and the model just reads them off, &quot;predicts&quot; 0.99 AUC, and is completely useless on a real loan that hasn&#39;t defaulted yet. Dropping them before the model ever sees the data is the single most important thing the training script does.</p>
+<p><strong>Filter to settled loans.</strong> <code>Current</code> and <code>In Grace Period</code> rows go in the bin. We don&#39;t know yet what happened to them, so they&#39;re noise.</p>
+<p><strong>Parse the text-encoded numerics.</strong> Lending Club stores <code>term</code> as <code>&quot;36 months&quot;</code>, <code>int_rate</code> as <code>&quot;13.5%&quot;</code>, <code>emp_length</code> as <code>&quot;10+ years&quot;</code>. Cast to numbers up front.</p>
+<p><strong>Twenty features kept</strong>, all known at origination: loan amount, term, interest rate, FICO range, DTI, employment length, home ownership, purpose, state, and the usual credit-history columns.</p>
+<p><strong>Subsample to 10%.</strong> Around 135K rows is more than enough. Full data trains ten times slower and the AUC barely budges.</p>
+<hr>
+<h2>Modeling</h2>
+<p>LightGBM classifier, 500 trees, learning rate 0.05, num_leaves 63, early stopping on validation AUC. Categoricals (term, grade, home ownership, verification status, purpose, state) go in raw. LightGBM handles them natively, no one-hot, no target encoding. 80/20 train/test split, stratified.</p>
+<h3>Results</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AUC</td>
+<td>0.714</td>
+</tr>
+<tr>
+<td>Accuracy at 0.5 threshold</td>
+<td>0.804</td>
+</tr>
+<tr>
+<td>Test set size</td>
+<td>26,907</td>
+</tr>
+<tr>
+<td>Default rate (test)</td>
+<td>19.96%</td>
+</tr>
+</tbody></table>
+<p>0.714 AUC is right where the published Lending Club work lands (0.70–0.75 is the usual range). If I were getting 0.85+ I&#39;d assume I missed a leakage column and start over.</p>
+<h3>Plots</h3>
+<p align="center">
+  <img src="/apps/loan-default/roc.png" width="48%" alt="ROC curve">
+  <img src="/apps/loan-default/confusion.png" width="48%" alt="Confusion matrix">
+</p>
+
+<p align="center">
+  <img src="/apps/loan-default/importance.png" width="80%" alt="Top 20 features by importance">
+</p>
+
+<hr>
+<h2>What I tried before settling on this model</h2>
+<p>A handful of experiments worth knowing about. The notebooks are in <a href="https://github.com/rjcb-commits/loan_default_predictor/tree/main/notebooks"><code>notebooks/</code></a>.</p>
+<p><strong>Five models head-to-head</strong> (notebook 03). LightGBM defaults: 0.7132 AUC. CatBoost: 0.7191 (the winner, but 25-40x slower to train). XGBoost: 0.7137. Random Forest: 0.7034. <strong>Logistic regression with proper preprocessing: 0.7116</strong>, within 0.0075 AUC of the best model. The gradient-boosting machinery barely beats a careful linear model on this dataset, which is consistent with how credit-default data tends to look: the signal is largely linear in the right features.</p>
+<p><strong>Feature engineering</strong> (notebook 04). Adding <code>mort_acc</code>, <code>pub_rec_bankruptcies</code>, <code>application_type</code>, plus derived ratios (loan-to-income, payment-to-income, credit history length): +0.0036 AUC.</p>
+<p><strong>Hyperparameter tuning</strong> (notebook 05). Optuna search across 15 trials on LightGBM: +0.0034 AUC over defaults.</p>
+<p><strong>Calibration</strong> (notebook 06). LightGBM&#39;s predicted probabilities were already well-calibrated for this data; isotonic on top didn&#39;t help. The percentages in the live demo are meaningful as-is.</p>
+<p>Combined headroom over the deployed model: about 0.007 AUC, all within run-to-run noise. I left the deployed v1 in place. The bigger lift is in things I haven&#39;t tried yet (text features on <code>desc</code>/<code>emp_title</code>, time-aware vintage splitting, stacking), which published Lending Club work suggests are worth 0.01-0.03 AUC each.</p>
+<h3>One thing about the gain-importance chart above</h3>
+<p>It ranks <code>addr_state</code> near the top. Don&#39;t believe it. Gain importance just counts how often the model splits on each feature, and with 50 states LightGBM gets dozens of splits per tree from that one column. The deployed demo uses per-prediction contributions instead (LightGBM&#39;s <code>pred_contrib</code>, mathematically equivalent to SHAP for tree models) which shows what moved <em>this specific borrower&#39;s</em> prediction. That is much more honest than what the tree builder happened to fixate on globally.</p>
+<hr>
+<h2>Source</h2>
+<p><a href="https://github.com/rjcb-commits/loan_default_predictor">github.com/rjcb-commits/loan_default_predictor</a></p>
+0:{"rsc":["$","$1","c",{"children":[["$","main",null,{"className":"appPage","children":[["$","div",null,{"className":"wrap appPageHeader","children":[["$","a",null,{"href":"/","className":"backLink","children":"← Back"}],["$","div",null,{"style":{"display":"flex","gap":"8px"},"children":[["$","a",null,{"href":"https://loandefaultpredictor-rayjackcb.streamlit.app","target":"_blank","rel":"noreferrer","className":"repoLink","children":"Live demo"}],["$","a",null,{"href":"https://github.com/rjcb-commits/loan_default_predictor","target":"_blank","rel":"noreferrer","className":"repoLink","children":"View on GitHub"}]]}]]}],["$","a",null,{"href":"https://loandefaultpredictor-rayjackcb.streamlit.app","target":"_blank","rel":"noreferrer","className":"wrap heroShot","children":["$","img",null,{"src":"/apps/loan-default/hero.png","alt":"Loan Default Predictor live demo screenshot: risk gauge, loan economics, feature contributions"}]}],["$","article",null,{"className":"wrap prose","dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3"]}],null,"$L4"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"8mNu3Lv1cLYmUweBJ0XTt"}
+3:["$","footer",null,{"className":"footer wrap","children":[["$","div",null,{"children":["© ",2026," Raymond Jack"]}],["$","div",null,{"className":"footerMeta","children":"Built with Next.js"}]]}]
+4:["$","$L5",null,{"children":["$","$6",null,{"name":"Next.MetadataOutlet","children":"$@7"}]}]
+7:null
