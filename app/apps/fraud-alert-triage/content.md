@@ -34,7 +34,7 @@ Plotted as fraud caught vs. good customers flagged, the trade-off every fraud te
 
 ### 3. An AI assistant that explains, not decides
 
-A local LLM (Qwen 2.5 7B, running on a Mac mini through Ollama) drafts a short investigator note for each alert. The risk model sets priority; the AI only explains; a human decides.
+A local LLM (Qwen 2.5 7B, running locally through Ollama) drafts a short investigator note for each alert. The risk model sets priority; the AI only explains; a human decides.
 
 On 250 cases (150 from the top of the queue plus 100 random):
 
