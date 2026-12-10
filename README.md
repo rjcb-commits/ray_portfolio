@@ -35,12 +35,20 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
 npm run build
-npm run start
 ```
+
+`next.config.ts` sets `output: 'export'`, so the build writes a static site to `out/`. Preview the built site locally with `npx wrangler dev`.
 
 ## Deployment
 
-Auto-deploys to Vercel on push to `main`.
+The site is served as static assets by Cloudflare Workers (config in `wrangler.jsonc`, worker name `rayzjack`). Pushing to GitHub does not deploy. To publish:
+
+```bash
+npm run build
+npx wrangler deploy
+```
+
+`wrangler deploy` uploads the contents of `out/`, so run the build first.
 
 ## Editing content
 
@@ -52,7 +60,7 @@ All copy lives in `app/page.tsx`:
 - **Skills pills**: `stacks` object
 - **Page metadata** (title, OG description, favicon): `app/layout.tsx`
 
-No CMS, no environment variables. Edit, save, push.
+No CMS, no environment variables. Edit, build, deploy.
 
 ## License
 
